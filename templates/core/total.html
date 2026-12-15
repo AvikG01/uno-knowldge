@@ -1,0 +1,91 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Complete Course Catalog | UNOknowledge - UNESCO Open Education Initiative{% endblock title %}
+
+{% block body %}
+<!-- UNOknowledge: Cyber Full Curriculum Registry (Black, Neon Green, Red, White) -->
+<div class="relative py-12 overflow-hidden bg-black text-white">
+    
+    <!-- Ambient Cyber Glows -->
+    <div class="absolute top-10 left-1/4 w-[32rem] h-[32rem] bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+    <div class="absolute top-96 right-10 w-96 h-96 bg-[#ff003b]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-6 gap-4">
+            <div class="space-y-1">
+                <div class="inline-flex items-center space-x-2 py-1 px-3 rounded-full bg-black border border-[#00ff66]/40 text-[#00ff66] text-[10px] font-bold uppercase tracking-widest">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#00ff66] animate-pulse"></span>
+                    <span>Global Academic Registry</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-black text-white font-display">
+                    All Accredited Educational Programs
+                </h1>
+                <p class="text-xs text-white/60 font-mono">
+                    {{ total|length }} verified curriculum offerings under United Nations SDG-4 standards
+                </p>
+            </div>
+
+            <a href="{% url 'courses' %}" class="py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-black border border-white/20 hover:border-[#00ff66] transition">
+                &larr; Categorized Tracks
+            </a>
+        </div>
+
+        <!-- Course Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for i in total %}
+            <div class="group rounded-3xl glass-card bg-[#0a0a0f] overflow-hidden border border-white/10 hover:border-[#00ff66]/60 hover:shadow-[0_0_25px_rgba(0,255,102,0.25)] transition-all duration-300 flex flex-col justify-between">
+                
+                <div>
+                    <div class="relative h-44 w-full bg-black overflow-hidden">
+                        {% if i.image %}
+                        <img src="{{ i.image.url }}" alt="{{ i.title }}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90" />
+                        {% else %}
+                        <div class="w-full h-full flex items-center justify-center bg-black text-[#00ff66] font-bold text-base">
+                            UNOknowledge
+                        </div>
+                        {% endif %}
+
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-black/90 text-[#00ff66] border border-[#00ff66]/40 shadow-sm backdrop-blur">
+                                {{ i.category.title }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-3">
+                        <h3 class="text-sm font-extrabold text-white group-hover:text-[#00ff66] transition line-clamp-2 leading-snug">
+                            <a href="{% url 'details' i.category.slug i.slug %}">
+                                {{ i.title }}
+                            </a>
+                        </h3>
+
+                        <div class="flex items-center space-x-1.5 text-xs">
+                            <span class="text-[#00ff66] font-bold">★★★★★</span>
+                            <span class="text-white/60 text-[11px] font-mono">4.9 &bull; ISO-9001</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-5 pt-3 border-t border-white/10 flex items-center justify-between">
+                    <div>
+                        <div class="text-[9px] text-white/50 uppercase tracking-wider">Tuition</div>
+                        <div class="text-sm font-black text-[#00ff66] font-display">₹{{ i.price }}</div>
+                    </div>
+
+                    <a href="{% url 'details' i.category.slug i.slug %}" 
+                       class="py-2 px-3.5 rounded-xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] transition shadow-sm">
+                        Curriculum &rarr;
+                    </a>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+{% endblock body %}

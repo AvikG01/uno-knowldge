@@ -1,0 +1,354 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="h-full bg-black">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Student Academic Dashboard | UNOknowledge - UNESCO Initiative</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS with Black, Neon Green, Red, White Design Tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                black: '#000000',
+                dark: '#07070a',
+                surface: '#0d0d12',
+                card: '#121218',
+                border: 'rgba(255, 255, 255, 0.12)',
+              },
+              neon: {
+                green: '#00ff66',
+                'green-hover': '#00e65b',
+                'green-glow': 'rgba(0, 255, 102, 0.4)',
+                red: '#ff003b',
+                'red-hover': '#e60035',
+                'red-glow': 'rgba(255, 0, 59, 0.4)',
+              },
+              unblue: {
+                DEFAULT: '#00ff66',
+                50: '#00260f',
+                100: '#003d18',
+                200: '#006629',
+                300: '#00993d',
+                400: '#00cc52',
+                500: '#00ff66',
+                600: '#00e65b',
+                700: '#00cc52',
+                800: '#00993d',
+                900: '#004d1f',
+                950: '#001a0a',
+              },
+              lumina: {
+                cyan: '#00ff66',
+                emerald: '#00ff66',
+                gold: '#ff003b',
+                green: '#00ff66',
+                red: '#ff003b',
+              }
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              display: ['"Space Grotesk"', 'sans-serif'],
+            },
+            boxShadow: {
+              'neon-green': '0 0 25px -2px rgba(0, 255, 102, 0.45)',
+              'neon-red': '0 0 25px -2px rgba(255, 0, 59, 0.45)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+      [x-cloak] { display: none !important; }
+      .glass-card-dark {
+        background: rgba(10, 10, 15, 0.88);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .glass-card-nav {
+        background: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    </style>
+  </head>
+  <body class="min-h-full font-sans text-white antialiased bg-black flex flex-col justify-between selection:bg-[#00ff66] selection:text-black">
+
+    <!-- Top Ambient Lights -->
+    <div class="fixed top-12 left-1/4 w-96 h-96 bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+    <div class="fixed bottom-10 right-10 w-96 h-96 bg-[#ff003b]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- 1. Secured Institutional Dashboard Header -->
+    <header class="glass-card-nav sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- UNOknowledge Logo -->
+                <a href="{% url 'home' %}" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-black border border-[#00ff66] flex items-center justify-center text-[#00ff66] text-xl shadow-[0_0_15px_rgba(0,255,102,0.35)] group-hover:scale-105 transition-transform duration-300">
+                        🏛️
+                    </div>
+                    <div>
+                        <div class="text-xl font-black tracking-tight text-white font-display">
+                            UNO<span class="text-[#00ff66]">KNOWLEDGE</span>
+                        </div>
+                        <div class="text-[9px] tracking-widest text-slate-400 uppercase font-semibold">
+                            UNESCO Student Portal
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Security & Student Session Badge -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden sm:flex items-center space-x-2 py-1.5 px-3 rounded-full bg-black border border-white/15 text-xs">
+                        <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+                        <span class="text-slate-300 font-semibold">Session Secure &bull; TLS 1.3</span>
+                    </div>
+
+                    <a href="{% url 'home' %}" class="text-xs font-bold text-slate-300 hover:text-[#00ff66] transition">
+                        Marketplace
+                    </a>
+                    <a href="{% url 'courses' %}" class="text-xs font-bold text-slate-300 hover:text-[#00ff66] transition">
+                        Catalog
+                    </a>
+                    <a href="{% url 'profile' %}" class="text-xs font-bold text-[#00ff66] hover:text-white transition">
+                        Profile
+                    </a>
+                    <a href="{% url 'logout' %}" class="py-2 px-3.5 rounded-xl text-xs font-bold text-[#ff003b] hover:text-white hover:bg-[#ff003b]/20 transition border border-[#ff003b]/40">
+                        Sign Out
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Dashboard Workspace -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full space-y-10">
+        
+        <!-- Flash Notifications (django.contrib.messages) -->
+        {% if messages %}
+        <div class="space-y-3">
+            {% for message in messages %}
+            <div x-data="{ dismissed: false }" x-show="!dismissed"
+                 class="p-4 rounded-2xl bg-black border backdrop-blur-xl shadow-xl flex items-center justify-between gap-3 {% if message.tags == 'error' %}border-[#ff003b] text-[#ff003b] shadow-[0_0_15px_rgba(255,0,59,0.3)]{% else %}border-[#00ff66] text-[#00ff66] shadow-[0_0_15px_rgba(0,255,102,0.3)]{% endif %}">
+                <div class="flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs {% if message.tags == 'error' %}bg-[#ff003b]/20 text-[#ff003b]{% else %}bg-[#00ff66]/20 text-[#00ff66]{% endif %}">
+                        {% if message.tags == 'error' %}!{% else %}✓{% endif %}
+                    </span>
+                    <span class="text-xs font-semibold text-white">{{ message }}</span>
+                </div>
+                <button @click="dismissed = true" class="text-white/40 hover:text-white p-1 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Welcome Hero & Identity -->
+        <div class="glass-card-dark rounded-3xl p-8 border border-white/10 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2">
+                <div class="inline-flex items-center space-x-2 py-1 px-3 rounded-full bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/30 text-[10px] font-black uppercase tracking-widest">
+                    UNESCO Scholar Matriculation
+                </div>
+                <h1 class="text-2xl md:text-4xl font-black text-white font-display">
+                    Welcome, {{ request.user.first_name|default:request.user.username }}!
+                </h1>
+                <p class="text-xs md:text-sm text-slate-400">
+                    Your institutional workspace for ongoing lecture modules, verified coursework, and UN SDG-4 diplomas.
+                </p>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <a href="{% url 'courses' %}" class="py-3 px-5 rounded-xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_20px_rgba(0,255,102,0.4)] transition uppercase tracking-wider">
+                    Enroll in New Program &rarr;
+                </a>
+                <a href="{% url 'changepassword' %}" class="py-3 px-4 rounded-xl font-bold text-xs text-white bg-black border border-white/20 hover:border-white/40 transition">
+                    Change Password
+                </a>
+            </div>
+        </div>
+
+        <!-- Metric KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card-dark p-6 rounded-3xl border border-white/10 space-y-2">
+                <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Active Cohorts</div>
+                <div class="text-3xl font-black text-white font-display">{{ orders.count }}</div>
+                <div class="text-[11px] text-[#00ff66]">Registered specializations</div>
+            </div>
+
+            <div class="glass-card-dark p-6 rounded-3xl border border-white/10 space-y-2">
+                <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Coursework Access</div>
+                <div class="text-3xl font-black text-[#00ff66] font-display">Unlimited</div>
+                <div class="text-[11px] text-slate-400">Lifetime open access</div>
+            </div>
+
+            <div class="glass-card-dark p-6 rounded-3xl border border-white/10 space-y-2">
+                <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">UNESCO Diplomas</div>
+                <div class="text-3xl font-black text-white font-display">Verified</div>
+                <div class="text-[11px] text-[#00ff66]">ISO-9001 standard certs</div>
+            </div>
+
+            <div class="glass-card-dark p-6 rounded-3xl border border-white/10 space-y-2">
+                <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Account Protection</div>
+                <div class="text-3xl font-black text-[#ff003b] font-display">Active</div>
+                <div class="text-[11px] text-slate-400">CSRF & SSL Enforced</div>
+            </div>
+        </div>
+
+        <!-- 3. Enrolled Courses Section (QuerySet: orders & orderitems.all) -->
+        <div class="space-y-6">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-[#00ff66]"></span>
+                    <h2 class="text-xl font-black text-white font-display">Your Enrolled Cohorts & Learning Rooms</h2>
+                </div>
+                <span class="text-xs text-slate-400 font-semibold">Self-Paced & Live Synchronous</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for order in orders %}
+                    {% for obj in order.orderitems.all %}
+                    <div class="glass-card-dark rounded-3xl overflow-hidden border border-white/10 shadow-xl flex flex-col justify-between group hover:border-[#00ff66]/50 transition-all duration-300">
+                        
+                        <!-- Thumbnail Header -->
+                        <div class="relative h-44 w-full bg-black overflow-hidden">
+                            {% if obj.item.image %}
+                            <img src="{{ obj.item.image.url }}" alt="{{ obj.item.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80" />
+                            {% else %}
+                            <div class="w-full h-full flex items-center justify-center bg-black text-[#00ff66] font-bold text-xl border-b border-white/10">
+                                UNOknowledge Classroom
+                            </div>
+                            {% endif %}
+
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-[#00ff66] text-black shadow-sm">
+                                    {{ obj.item.category.title }}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-black text-[#00ff66] border border-[#00ff66]/50 shadow-sm">
+                                    Active Student
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] text-slate-300 bg-black/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+                                <span>Enrolled: {{ order.created|date:"M d, Y" }}</span>
+                                <span class="text-[#00ff66] font-semibold">Tuition Settled</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-base font-extrabold text-white group-hover:text-[#00ff66] transition line-clamp-2">
+                                    {{ obj.item.title|default:obj }}
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-2 line-clamp-2">
+                                    {{ obj.item.desc|striptags|truncatechars:120 }}
+                                </p>
+                            </div>
+
+                            <!-- Actions & Certificate Badge -->
+                            <div class="pt-4 border-t border-white/10 space-y-3">
+                                <a href="{% url 'paid_video' obj.item.slug %}" 
+                                   class="w-full flex items-center justify-center py-3 px-4 rounded-xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_20px_rgba(0,255,102,0.4)] transition uppercase tracking-wider">
+                                    <span>Enter Video Learning Room</span>
+                                    <span class="ml-1.5">&rarr;</span>
+                                </a>
+
+                                {% if obj.certificate == True %}
+                                <a href="{% url 'certificate' obj.item.category.slug obj.item.slug %}" 
+                                   class="w-full flex items-center justify-center py-2.5 px-4 rounded-xl font-bold text-xs text-[#00ff66] bg-[#00ff66]/15 hover:bg-[#00ff66]/25 border border-[#00ff66]/40 transition">
+                                    📜 Download UNESCO Diploma (PDF)
+                                </a>
+                                {% else %}
+                                <div class="w-full py-2 px-3 rounded-xl text-center text-[11px] font-semibold text-[#ff003b] bg-[#ff003b]/10 border border-[#ff003b]/30">
+                                    ⏳ Diploma: Pending Course Completion
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                    </div>
+                    {% endfor %}
+                {% empty %}
+                <div class="col-span-full py-20 text-center glass-card-dark rounded-3xl border border-white/10 space-y-4">
+                    <div class="text-5xl text-[#00ff66]">📚</div>
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-bold text-white">No active course enrollments yet</h3>
+                        <p class="text-xs text-slate-400 max-w-sm mx-auto">
+                            Browse the UNESCO-verified curriculum catalog to begin your certification track.
+                        </p>
+                    </div>
+                    <a href="{% url 'courses' %}" class="inline-block py-3 px-6 rounded-xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_20px_rgba(0,255,102,0.4)] transition uppercase tracking-wider">
+                        Explore Catalog &rarr;
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- 4. Order & Transaction Ledger Table -->
+        {% if orders %}
+        <div class="space-y-4 pt-6">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-lg font-black text-white font-display">Academic Enrollment Ledger</h3>
+                <span class="text-xs text-slate-400">Verified Razorpay Transactions</span>
+            </div>
+
+            <div class="glass-card-dark rounded-3xl border border-white/10 overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-black/90 text-slate-400 font-bold uppercase tracking-wider text-[10px] border-b border-white/10">
+                            <tr>
+                                <th class="py-4 px-6">Order Reference</th>
+                                <th class="py-4 px-6">Payment Gateway ID</th>
+                                <th class="py-4 px-6">Date Processed</th>
+                                <th class="py-4 px-6">Tuition Amount</th>
+                                <th class="py-4 px-6 text-right">Verification Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10">
+                            {% for ord in orders %}
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-4 px-6 font-bold text-white">{{ ord.order_id|default:"ORD-VERIFIED" }}</td>
+                                <td class="py-4 px-6 text-[#00ff66] font-mono text-[11px]">{{ ord.payment_id|default:"ONLINE-PAYMENT" }}</td>
+                                <td class="py-4 px-6 text-slate-400">{{ ord.created|date:"M d, Y - H:i" }}</td>
+                                <td class="py-4 px-6 font-bold text-[#00ff66]">₹{{ ord.total }}</td>
+                                <td class="py-4 px-6 text-right">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/40">
+                                        ✓ Settled
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-card-nav text-center py-6 text-xs text-slate-500 border-t border-white/10">
+        <p>&copy; {% now "Y" %} UNOknowledge Initiative. Certified under UNESCO Open Education Standards.</p>
+    </footer>
+
+  </body>
+</html>

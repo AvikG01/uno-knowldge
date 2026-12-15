@@ -1,0 +1,228 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="h-full bg-black">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ allpost.title }} - Video Classroom | UNOknowledge</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS with Black, Neon Green, Red, White Design Tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                black: '#000000',
+                dark: '#07070a',
+                surface: '#0d0d12',
+                card: '#121218',
+                border: 'rgba(255, 255, 255, 0.12)',
+              },
+              neon: {
+                green: '#00ff66',
+                'green-hover': '#00e65b',
+                'green-glow': 'rgba(0, 255, 102, 0.4)',
+                red: '#ff003b',
+                'red-hover': '#e60035',
+                'red-glow': 'rgba(255, 0, 59, 0.4)',
+              },
+              unblue: {
+                DEFAULT: '#00ff66',
+                50: '#00260f',
+                100: '#003d18',
+                200: '#006629',
+                300: '#00993d',
+                400: '#00cc52',
+                500: '#00ff66',
+                600: '#00e65b',
+                700: '#00cc52',
+                800: '#00993d',
+                900: '#004d1f',
+                950: '#001a0a',
+              },
+              lumina: {
+                cyan: '#00ff66',
+                emerald: '#00ff66',
+                gold: '#ff003b',
+                green: '#00ff66',
+                red: '#ff003b',
+              }
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              display: ['"Space Grotesk"', 'sans-serif'],
+            },
+            boxShadow: {
+              'neon-green': '0 0 25px -2px rgba(0, 255, 102, 0.45)',
+              'neon-red': '0 0 25px -2px rgba(255, 0, 59, 0.45)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+      [x-cloak] { display: none !important; }
+      .glass-card-dark {
+        background: rgba(10, 10, 15, 0.9);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    </style>
+  </head>
+  <body class="min-h-full font-sans text-white antialiased bg-black flex flex-col justify-between selection:bg-[#00ff66] selection:text-black"
+        x-data="{
+            activeVideoId: '{% if vid %}{{ vid.0.video_id }}{% endif %}',
+            activeTitle: '{% if vid %}{{ vid.0.title|escapejs }}{% endif %}',
+            activeSerial: {% if vid %}{{ vid.0.serial_number }}{% else %}1{% endif %},
+            activeDesc: '{% if vid %}{{ vid.0.desc|default:''|escapejs }}{% endif %}'
+        }">
+
+    <!-- Top Secure Classroom Bar -->
+    <header class="glass-card-dark sticky top-0 z-40 border-b border-white/10 px-4 sm:px-6 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <div class="flex items-center space-x-4">
+                <a href="{% url 'userhome' %}" class="flex items-center space-x-2 text-xs font-bold text-slate-300 hover:text-[#00ff66] transition py-1.5 px-3 rounded-xl bg-black border border-white/20">
+                    <span>&larr; Exit to Dashboard</span>
+                </a>
+                <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+                <div>
+                    <span class="text-[9px] font-bold uppercase tracking-widest text-[#00ff66]">Virtual Learning Studio</span>
+                    <h1 class="text-sm sm:text-base font-black text-white truncate max-w-md font-display">{{ allpost.title }}</h1>
+                </div>
+            </div>
+
+            <!-- Student Security Identity Badge -->
+            <div class="flex items-center space-x-3">
+                <div class="hidden md:flex items-center space-x-2 py-1 px-3 rounded-full bg-black border border-white/15 text-[11px] text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+                    <span>Student: <strong class="text-white">{{ request.user.first_name|default:request.user.username }}</strong></span>
+                </div>
+                <span class="text-xs py-1 px-3 rounded-xl bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/40 font-bold">
+                    {{ vid|length }} Module{{ vid|length|pluralize }}
+                </span>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Learning Theatre Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Video Player & Module Details (8 Cols) -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- Cinema Screen Frame -->
+                <div class="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-black">
+                    <template x-if="activeVideoId">
+                        <iframe class="w-full h-full"
+                                :src="'https://www.youtube.com/embed/' + activeVideoId + '?autoplay=1&rel=0&modestbranding=1'"
+                                title="UNOknowledge Lecture Player"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen>
+                        </iframe>
+                    </template>
+                    <template x-if="!activeVideoId">
+                        <div class="w-full h-full flex items-center justify-center text-slate-500 text-sm">
+                            Select a lecture module from the syllabus to begin playback.
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Active Module Metadata Island -->
+                <div class="glass-card-dark rounded-3xl p-6 md:p-8 border border-white/10 space-y-4 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="py-1 px-3 rounded-full text-xs font-black bg-[#00ff66] text-black shadow-[0_0_15px_rgba(0,255,102,0.35)]" x-text="'Lecture #' + activeSerial"></span>
+                            <h2 class="text-lg md:text-xl font-black text-white font-display" x-text="activeTitle"></h2>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold text-[#00ff66] bg-black px-3 py-1 rounded-full border border-white/15">
+                            UNESCO Open Courseware
+                        </span>
+                    </div>
+
+                    <!-- Lecture Notes / Description -->
+                    <div class="text-xs text-slate-300 leading-relaxed prose prose-invert max-w-none pt-2" x-html="activeDesc"></div>
+
+                    <!-- Security Watermark Notice -->
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-500">
+                        <span>🛡️ Authorized Student Stream &bull; DRM Protected</span>
+                        <span class="text-[#00ff66]">UNOknowledge Initiative</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Syllabus Playlist Sidebar (4 Cols) -->
+            <div class="lg:col-span-4 glass-card-dark rounded-3xl border border-white/10 shadow-xl overflow-hidden flex flex-col h-[700px]">
+                
+                <div class="p-5 border-b border-white/10 bg-black/60 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-white font-display">Lecture Modules</h3>
+                        <p class="text-[10px] text-slate-400">Click to switch playback instantly</p>
+                    </div>
+                    <span class="text-xs font-bold text-[#00ff66]">{{ vid|length }} Tracks</span>
+                </div>
+
+                <!-- Playlist Items (Reactive Selection via Alpine.js) -->
+                <div class="flex-1 overflow-y-auto p-3 space-y-2 divide-y divide-white/5">
+                    {% for item in vid %}
+                    <button type="button"
+                            @click="activeVideoId = '{{ item.video_id }}'; activeTitle = '{{ item.title|escapejs }}'; activeSerial = {{ item.serial_number }}; activeDesc = '{{ item.desc|default:''|escapejs }}';"
+                            :class="activeVideoId === '{{ item.video_id }}' ? 'bg-[#00ff66]/15 border-[#00ff66]/60 shadow-[0_0_15px_rgba(0,255,102,0.25)] text-white' : 'hover:bg-white/5 border-transparent text-slate-300'"
+                            class="w-full text-left p-3.5 rounded-2xl border transition duration-200 flex items-center space-x-3.5 group">
+                        
+                        <!-- Thumbnail Preview -->
+                        <div class="relative w-16 h-12 rounded-xl overflow-hidden bg-black shrink-0 border border-white/15 group-hover:border-[#00ff66]/50 transition">
+                            <img src="https://img.youtube.com/vi/{{ item.video_id }}/mqdefault.jpg" 
+                                 alt="{{ item.title }}" 
+                                 class="w-full h-full object-cover opacity-80 group-hover:opacity-100" />
+                            <span class="absolute bottom-1 right-1 px-1 py-0.2 rounded bg-black/90 text-[8px] font-bold text-[#00ff66]">
+                                #{{ item.serial_number }}
+                            </span>
+                        </div>
+
+                        <!-- Item Meta -->
+                        <div class="flex-1 min-w-0 space-y-0.5">
+                            <h4 class="text-xs font-bold truncate group-hover:text-[#00ff66] transition">{{ item.title }}</h4>
+                            <p class="text-[10px] text-slate-400">Accredited Video Module</p>
+                        </div>
+
+                        <!-- Active Playing Indicator -->
+                        <template x-if="activeVideoId === '{{ item.video_id }}'">
+                            <span class="text-xs text-[#00ff66] animate-pulse">▶</span>
+                        </template>
+                    </button>
+                    {% empty %}
+                    <div class="py-16 text-center text-xs text-slate-500">
+                        No lecture recordings published for this course yet.
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center text-[10px] text-slate-600 border-t border-white/10">
+        &copy; {% now "Y" %} UNOknowledge Initiative. Certified under UNESCO Open Education Standards.
+    </footer>
+
+  </body>
+</html>

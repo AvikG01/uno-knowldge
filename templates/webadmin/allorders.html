@@ -1,0 +1,160 @@
+{% extends 'webadmin/base.html' %}
+{% load static %}
+
+{% block title %}Institutional Orders & Certification Audit{% endblock title %}
+
+{% block body %}
+<div class="space-y-6" x-data="{ searchQuery: '', certFilter: 'all' }">
+    
+    <!-- Header Command Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-[#00ff66] uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-[#00ff66]"></span>
+                <span>Financial & Accreditation Audit</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-white mt-1">Institutional Orders & Certification Registry</h1>
+            <p class="text-xs text-slate-400 mt-0.5">Audit student course transactions, payment reconciliations, and authorize UNESCO accredited certificates.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="{% url 'webadmin' %}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black border border-white/20 text-slate-300 hover:text-white hover:border-[#00ff66] text-xs font-semibold transition">
+                <svg class="w-4 h-4 text-[#00ff66]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span>Command Telemetry</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="glass-panel p-4 rounded-2xl border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="relative w-full md:w-96">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <input type="text" 
+                   x-model="searchQuery" 
+                   placeholder="Filter by scholar name, email, or course..." 
+                   class="!pl-10 !py-2 !text-xs !bg-black/90 !border-white/15 !text-white">
+        </div>
+
+        <!-- Certificate Status Filters -->
+        <div class="flex items-center gap-2 w-full md:w-auto overflow-x-auto">
+            <button @click="certFilter = 'all'" 
+                    :class="certFilter === 'all' ? 'bg-[#00ff66] text-black font-extrabold shadow-[0_0_15px_rgba(0,255,102,0.4)]' : 'bg-black text-slate-400 hover:text-white border border-white/15'"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition shrink-0 uppercase tracking-wider">
+                All Records
+            </button>
+            <button @click="certFilter = 'certified'" 
+                    :class="certFilter === 'certified' ? 'bg-[#00ff66] text-black font-extrabold shadow-[0_0_15px_rgba(0,255,102,0.4)]' : 'bg-black text-slate-400 hover:text-white border border-white/15'"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition shrink-0 flex items-center gap-1.5 uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#00ff66]"></span>
+                <span>Issued Certs</span>
+            </button>
+            <button @click="certFilter = 'pending'" 
+                    :class="certFilter === 'pending' ? 'bg-[#ff003b] text-white font-extrabold shadow-[0_0_15px_rgba(255,0,59,0.4)]' : 'bg-black text-slate-400 hover:text-white border border-white/15'"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition shrink-0 flex items-center gap-1.5 uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#ff003b]"></span>
+                <span>Pending Approval</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Orders & Certification Audit Table -->
+    <div class="glass-panel rounded-2xl border border-white/10 overflow-hidden shadow-2xl">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-black/90 border-b border-white/10 text-slate-400 font-semibold uppercase text-[10px] tracking-wider">
+                    <tr>
+                        <th class="px-6 py-4">Course / Curriculum Item</th>
+                        <th class="px-6 py-4">Scholar Details</th>
+                        <th class="px-6 py-4">Scholar Contact</th>
+                        <th class="px-6 py-4">Reconciled Amount</th>
+                        <th class="px-6 py-4">Order Date</th>
+                        <th class="px-6 py-4 text-right">Certificate Authorization</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10 font-medium">
+                    {% for i in orders %}
+                    {% for obj in i.orderitems.all %}
+                    <tr class="hover:bg-white/5 transition"
+                        x-show="(searchQuery === '' || '{{ obj|lower }} {{ i.user.first_name|lower }} {{ i.user.last_name|lower }} {{ i.user.email|lower }}'.includes(searchQuery.toLowerCase())) && (certFilter === 'all' || (certFilter === 'certified' && '{{ obj.certificate }}' === 'True') || (certFilter === 'pending' && '{{ obj.certificate }}' === 'False'))">
+                        
+                        <!-- Course Item -->
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-black border border-[#00ff66] text-[#00ff66] flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                </div>
+                                <div>
+                                    <div class="text-white font-bold text-sm leading-snug">{{ obj }}</div>
+                                    <div class="text-[10px] text-slate-500 font-mono">ITEM REF #{{ obj.id }}</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <!-- Scholar Name -->
+                        <td class="px-6 py-4">
+                            <div class="text-white font-semibold">{{ i.user.first_name }} {{ i.user.last_name|default:i.user.username }}</div>
+                            <div class="text-[10px] text-slate-400 font-mono">USER ID #{{ i.user.id }}</div>
+                        </td>
+
+                        <!-- Scholar Contact -->
+                        <td class="px-6 py-4">
+                            <div class="text-[#00ff66] font-mono text-[11px]">{{ i.user.email }}</div>
+                            {% if i.user.customer.mobile %}
+                            <div class="text-[10px] text-slate-400 font-mono mt-0.5">{{ i.user.customer.mobile }}</div>
+                            {% endif %}
+                        </td>
+
+                        <!-- Amount -->
+                        <td class="px-6 py-4">
+                            <span class="text-[#00ff66] font-bold font-mono text-sm">Rs. {{ i.total }}</span>
+                        </td>
+
+                        <!-- Date -->
+                        <td class="px-6 py-4 text-slate-400 font-mono text-[11px]">
+                            {{ i.created|date:"M d, Y" }}
+                        </td>
+
+                        <!-- Certificate Action Widget -->
+                        <td class="px-6 py-4 text-right">
+                            <a href="{% url 'appprove_cert' obj.id %}" 
+                               title="Click to toggle accreditation certificate"
+                               class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition transform hover:scale-105 {% if obj.certificate %}bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/40 hover:bg-[#00ff66]/25{% else %}bg-[#ff003b]/15 text-[#ff003b] border border-[#ff003b]/40 hover:bg-[#ff003b]/25{% endif %}">
+                                
+                                {% if obj.certificate %}
+                                <span class="relative flex h-2 w-2">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff66] opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00ff66]"></span>
+                                </span>
+                                <span>Certified &bull; Granted</span>
+                                <svg class="w-3.5 h-3.5 text-[#00ff66]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                                {% else %}
+                                <span class="w-2 h-2 rounded-full bg-[#ff003b]"></span>
+                                <span>Pending Approval</span>
+                                <svg class="w-3.5 h-3.5 text-[#ff003b]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                {% endif %}
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-slate-500">
+                            No cart order items associated with this record.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center text-slate-500">
+                            No institutional orders found in the database.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock body %}

@@ -1,0 +1,170 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-black text-white">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}UNOknowledge | UNESCO Open Education Initiative{% endblock title %}</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS with High-Contrast Cyber Palette: Black, Neon Green, Red, White -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                black: '#000000',
+                dark: '#07070a',
+                surface: '#0d0d12',
+                card: '#121218',
+                border: 'rgba(255, 255, 255, 0.12)',
+              },
+              neon: {
+                green: '#00ff66',
+                'green-hover': '#00e65b',
+                'green-glow': 'rgba(0, 255, 102, 0.4)',
+                red: '#ff003b',
+                'red-hover': '#e60035',
+                'red-glow': 'rgba(255, 0, 59, 0.4)',
+              },
+              unblue: {
+                DEFAULT: '#00ff66',
+                50: '#00260f',
+                100: '#003d18',
+                200: '#006629',
+                300: '#00993d',
+                400: '#00cc52',
+                500: '#00ff66',
+                600: '#00e65b',
+                700: '#00cc52',
+                800: '#00993d',
+                900: '#004d1f',
+                950: '#001a0a',
+              },
+              lumina: {
+                cyan: '#00ff66',
+                emerald: '#00ff66',
+                gold: '#ff003b',
+                green: '#00ff66',
+                red: '#ff003b',
+              }
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              display: ['"Space Grotesk"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            boxShadow: {
+              'neon-green': '0 0 25px -2px rgba(0, 255, 102, 0.45)',
+              'neon-red': '0 0 25px -2px rgba(255, 0, 59, 0.45)',
+              'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.7)',
+              'glass-hover': '0 16px 48px 0 rgba(0, 255, 102, 0.25)',
+              'glow': '0 0 24px -2px rgba(0, 255, 102, 0.4)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+      [x-cloak] { display: none !important; }
+
+      /* Cyber High-Contrast Glassmorphism */
+      .glass-card {
+        background: rgba(12, 12, 18, 0.78);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+      .glass-card-dark {
+        background: rgba(6, 6, 9, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 255, 102, 0.35);
+        color: #ffffff;
+      }
+      .glass-nav {
+        background: rgba(4, 4, 6, 0.92);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      /* Custom scrollbars */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e1e24;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #00ff66;
+      }
+    </style>
+  </head>
+  <body class="bg-black font-sans text-white antialiased selection:bg-[#00ff66] selection:text-black min-h-screen flex flex-col justify-between">
+    
+    <!-- Global Reactive Cyber Flash Notification Toasts (django.contrib.messages) -->
+    {% if messages %}
+    <div class="fixed top-24 right-6 z-50 flex flex-col gap-3 max-w-md w-full pointer-events-none" x-data="{ visible: true }" x-show="visible" x-cloak>
+        {% for message in messages %}
+        <div x-data="{ dismissed: false }" x-show="!dismissed" 
+             x-transition:enter="transition ease-out duration-300 transform"
+             x-transition:enter-start="opacity-0 translate-x-8"
+             x-transition:enter-end="opacity-100 translate-x-0"
+             x-transition:leave="transition ease-in duration-200 transform"
+             x-transition:leave-start="opacity-100 translate-x-0"
+             x-transition:leave-end="opacity-0 translate-x-8"
+             class="pointer-events-auto p-4 rounded-2xl bg-black/95 border backdrop-blur-xl shadow-2xl flex items-start gap-3 {% if message.tags == 'error' %}border-[#ff003b] shadow-[0_0_20px_rgba(255,0,59,0.35)]{% elif message.tags == 'warning' %}border-[#ff003b]/70 shadow-[0_0_20px_rgba(255,0,59,0.25)]{% else %}border-[#00ff66] shadow-[0_0_20px_rgba(0,255,102,0.35)]{% endif %}">
+            
+            <div class="shrink-0 mt-0.5">
+                {% if message.tags == 'error' or message.tags == 'warning' %}
+                <span class="w-6 h-6 rounded-full bg-[#ff003b]/20 text-[#ff003b] flex items-center justify-center text-xs font-bold font-mono">!</span>
+                {% else %}
+                <span class="w-6 h-6 rounded-full bg-[#00ff66]/20 text-[#00ff66] flex items-center justify-center text-xs font-bold font-mono">✓</span>
+                {% endif %}
+            </div>
+
+            <div class="flex-1 space-y-0.5">
+                <div class="text-[10px] font-mono uppercase tracking-wider {% if message.tags == 'error' or message.tags == 'warning' %}text-[#ff003b]{% else %}text-[#00ff66]{% endif %} font-bold">
+                    {% if message.tags == 'error' %}System Alert // Error{% elif message.tags == 'warning' %}Security Notice{% else %}System Dispatch // Verified{% endif %}
+                </div>
+                <p class="text-xs text-white/90 font-medium leading-relaxed">{{ message }}</p>
+            </div>
+
+            <button @click="dismissed = true" class="text-white/40 hover:text-white p-1 transition" aria-label="Dismiss message">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div>
+      {% include 'core/header.html' %}
+      
+      <main>
+        {% block body %}
+        {% endblock body %}
+      </main>
+    </div>
+
+    {% include 'core/footer.html' %}
+
+  </body>
+</html>

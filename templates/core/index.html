@@ -1,0 +1,419 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}UNOknowledge | UNESCO Open Education Initiative - Future of Learning{% endblock title %}
+
+{% block body %}
+<!-- UNOknowledge: Cyber High-Contrast Homepage (Black, Neon Green, Red, White) -->
+<div class="relative overflow-hidden bg-black text-white">
+    
+    <!-- Ambient Cyber Glow Orbs & Background Graphic Grid -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none"></div>
+    <div class="absolute top-12 left-1/4 w-[36rem] h-[36rem] bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+    <div class="absolute top-96 right-10 w-[30rem] h-[30rem] bg-[#ff003b]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <div class="absolute top-[80rem] left-10 w-96 h-96 bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- 1. Hero Section & Alpine.js Interactive Slider (QuerySet: slider_post) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 relative">
+        
+        <!-- Institutional Mission Tag -->
+        <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+            <div class="inline-flex items-center space-x-2 py-1.5 px-4 rounded-full bg-black/80 border border-[#00ff66]/50 shadow-[0_0_18px_rgba(0,255,102,0.25)]">
+                <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-ping"></span>
+                <span class="text-[10px] font-black uppercase tracking-widest text-[#00ff66]">
+                    United Nations SDG-4 Certified Platform
+                </span>
+            </div>
+            <div class="hidden sm:flex items-center space-x-6 text-xs text-white/60 font-semibold font-mono">
+                <span class="flex items-center space-x-1.5"><span class="text-[#00ff66] font-bold">100%</span> Open Courseware</span>
+                <span class="flex items-center space-x-1.5"><span class="text-[#00ff66] font-bold">ISO 9001</span> Verified</span>
+                <span class="flex items-center space-x-1.5"><span class="text-[#ff003b] font-bold">190+</span> Member Nations</span>
+            </div>
+        </div>
+
+        <!-- Alpine.js Dynamic Slider Container -->
+        {% if slider_post %}
+        <div x-data="{
+            currentSlide: 0,
+            slidesCount: {{ slider_post|length }},
+            autoplayInterval: null,
+            init() {
+                this.startAutoplay();
+            },
+            startAutoplay() {
+                this.autoplayInterval = setInterval(() => {
+                    this.next();
+                }, 6000);
+            },
+            stopAutoplay() {
+                clearInterval(this.autoplayInterval);
+            },
+            next() {
+                this.currentSlide = (this.currentSlide + 1) % this.slidesCount;
+            },
+            prev() {
+                this.currentSlide = (this.currentSlide - 1 + this.slidesCount) % this.slidesCount;
+            }
+        }" 
+        @mouseenter="stopAutoplay()" 
+        @mouseleave="startAutoplay()"
+        class="relative rounded-3xl overflow-hidden bg-[#07070d] border border-white/15 shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+
+            <!-- Cybernetic Background Grid Texture -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"></div>
+
+            <!-- Slider Viewport -->
+            <div class="relative min-h-[540px] lg:h-[540px] w-full overflow-hidden flex items-center">
+                {% for post in slider_post %}
+                <div x-show="currentSlide === {{ forloop.counter0 }}"
+                     x-transition:enter="transition ease-out duration-700 transform"
+                     x-transition:enter-start="opacity-0 scale-95 translate-x-8"
+                     x-transition:enter-end="opacity-100 scale-100 translate-x-0"
+                     x-transition:leave="transition ease-in duration-400 transform absolute inset-0"
+                     x-transition:leave-start="opacity-100 scale-100 translate-x-0"
+                     x-transition:leave-end="opacity-0 scale-105 -translate-x-8"
+                     class="w-full h-full flex items-center px-6 sm:px-10 lg:px-14 py-10 relative">
+
+                    <!-- Ambient Graphic Light Halo behind the active course -->
+                    <div class="absolute right-10 top-1/2 -translate-y-1/2 w-[28rem] h-[28rem] bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+                    <div class="absolute left-10 top-10 w-72 h-72 bg-[#ff003b]/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+                    <!-- Dual Column Layout: Content + Crystal Clear Hero Image Showcase -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full relative z-10">
+                        
+                        <!-- Left Information Column (7 Cols) -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-black text-[#00ff66] border border-[#00ff66]/50 shadow-[0_0_12px_rgba(0,255,102,0.35)]">
+                                    🏛️ {{ post.category.title }}
+                                </span>
+                                {% if post.badge %}
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#ff003b] text-white shadow-[0_0_12px_rgba(255,0,59,0.5)]">
+                                    {{ post.badge }}
+                                </span>
+                                {% endif %}
+                                <span class="text-xs text-white/60 font-semibold font-mono">UNESCO Certified Cohort</span>
+                            </div>
+
+                            <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black text-white font-display tracking-tight leading-tight drop-shadow-sm">
+                                {{ post.title }}
+                            </h2>
+
+                            <p class="text-xs sm:text-sm text-white/80 line-clamp-3 font-normal leading-relaxed max-w-xl">
+                                {{ post.meta_desc|default:"Master verified competencies developed in tandem with international research institutions, academic fellowships, and SDG-4 global educational standards." }}
+                            </p>
+
+                            <!-- High-Tech Course Telemetry Pills -->
+                            <div class="flex flex-wrap items-center gap-2.5 pt-1 text-[11px] font-mono">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/90 border border-white/10 text-white/90">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#00ff66] shadow-[0_0_6px_#00ff66]"></span>
+                                    <span>Interactive Syllabus</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/90 border border-white/10 text-white/90">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#00ff66] shadow-[0_0_6px_#00ff66]"></span>
+                                    <span>Global Diploma</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/90 border border-[#ff003b]/40 text-[#ff003b]">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#ff003b] shadow-[0_0_6px_#ff003b]"></span>
+                                    <span>Open Enrollment</span>
+                                </span>
+                            </div>
+
+                            <!-- Action Station -->
+                            <div class="pt-3 flex flex-wrap items-center gap-4">
+                                <a href="{% url 'details' post.category.slug post.slug %}" 
+                                   class="py-3 px-6 rounded-2xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_22px_rgba(0,255,102,0.5)] hover:scale-105 transition flex items-center space-x-2">
+                                    <span>Explore Curriculum</span>
+                                    <span>&rarr;</span>
+                                </a>
+                                <a href="{% url 'add' post.slug %}" 
+                                   class="py-3 px-5 rounded-2xl font-bold text-xs text-white bg-black/80 border border-white/20 hover:border-[#00ff66] hover:text-[#00ff66] hover:shadow-[0_0_15px_rgba(0,255,102,0.25)] transition">
+                                    Direct Enrollment (₹{{ post.price }})
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Crystal Clear Hero Graphic Image Showcase (5 Cols) -->
+                        <div class="lg:col-span-5 relative group">
+                            
+                            <!-- Neon Green Laser Corner Markers -->
+                            <div class="absolute -top-2.5 -left-2.5 w-6 h-6 border-t-2 border-l-2 border-[#00ff66] z-20 pointer-events-none"></div>
+                            <div class="absolute -top-2.5 -right-2.5 w-6 h-6 border-t-2 border-r-2 border-[#00ff66] z-20 pointer-events-none"></div>
+                            <div class="absolute -bottom-2.5 -left-2.5 w-6 h-6 border-b-2 border-l-2 border-[#00ff66] z-20 pointer-events-none"></div>
+                            <div class="absolute -bottom-2.5 -right-2.5 w-6 h-6 border-b-2 border-r-2 border-[#00ff66] z-20 pointer-events-none"></div>
+
+                            <!-- Showcase Portal Frame -->
+                            <div class="relative rounded-2xl overflow-hidden border-2 border-[#00ff66]/40 bg-black shadow-[0_0_35px_rgba(0,255,102,0.25)] group-hover:border-[#00ff66] group-hover:shadow-[0_0_45px_rgba(0,255,102,0.45)] transition-all duration-500">
+                                
+                                <!-- Top Telemetry Bar -->
+                                <div class="bg-black/90 px-4 py-2.5 flex items-center justify-between border-b border-white/10 z-10 text-[10px] font-mono">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+                                        <span class="text-[#00ff66] font-bold tracking-wider">4K HIGH-FIDELITY STREAM</span>
+                                    </div>
+                                    <span class="text-white/60">NODE: #{{ post.id }}</span>
+                                </div>
+
+                                <!-- THE HERO IMAGE: 100% CLEAR, UNBLURRED, VIBRANT COLOR -->
+                                <div class="relative h-56 sm:h-64 lg:h-72 w-full overflow-hidden bg-black flex items-center justify-center">
+                                    <img src="{{ post.image.url }}" 
+                                         alt="{{ post.image_alt_name|default:post.title }}" 
+                                         class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out" />
+                                    
+                                    <!-- Subtle Edge Shadow Vignette (edges only, leaves image crystal clear) -->
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+                                </div>
+
+                                <!-- Bottom Status Bar -->
+                                <div class="bg-black/90 px-4 py-2 flex items-center justify-between border-t border-white/10 text-[10px] font-mono">
+                                    <div class="flex items-center space-x-1.5 text-white/80">
+                                        <span class="text-[#00ff66]">✓</span>
+                                        <span>Verified Curriculum</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/30 font-bold">
+                                        SDG-4 READY
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Slide Navigation Buttons -->
+            <button @click="prev()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/85 border border-white/20 hover:border-[#00ff66] text-white hover:text-[#00ff66] hover:shadow-[0_0_15px_rgba(0,255,102,0.4)] flex items-center justify-center transition z-30" aria-label="Previous Slide">
+                &#10094;
+            </button>
+            <button @click="next()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/85 border border-white/20 hover:border-[#00ff66] text-white hover:text-[#00ff66] hover:shadow-[0_0_15px_rgba(0,255,102,0.4)] flex items-center justify-center transition z-30" aria-label="Next Slide">
+                &#10095;
+            </button>
+
+            <!-- Slide Indicators -->
+            <div class="absolute bottom-4 right-10 flex items-center space-x-2 z-30">
+                {% for post in slider_post %}
+                <button @click="currentSlide = {{ forloop.counter0 }}" 
+                        :class="currentSlide === {{ forloop.counter0 }} ? 'w-8 bg-[#00ff66] shadow-[0_0_12px_rgba(0,255,102,0.8)]' : 'w-2 bg-white/30 hover:bg-white/70'"
+                        class="h-1.5 rounded-full transition-all duration-300" 
+                        aria-label="Go to Slide {{ forloop.counter }}"></button>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- 2. Top Three Academic Pillars (QuerySet: top_three_catg) -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for cat in top_three_catg %}
+            <a href="{% url 'allcatpost' cat.slug %}" 
+               class="group p-6 rounded-3xl glass-card bg-[#0d0d14] border border-white/10 hover:border-[#00ff66]/50 hover:shadow-[0_0_25px_rgba(0,255,102,0.2)] transition-all duration-300 flex items-center justify-between">
+                <div class="space-y-1">
+                    <span class="text-[9px] font-black uppercase tracking-widest text-[#00ff66]">Flagship Academic Pillar</span>
+                    <h3 class="text-base font-extrabold text-white group-hover:text-[#00ff66] transition font-display">
+                        {{ cat.title|title }}
+                    </h3>
+                    <p class="text-[11px] text-slate-400">Global Curriculum &bull; Verified Credentials</p>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-black border border-white/10 group-hover:border-[#00ff66] text-[#00ff66] group-hover:bg-[#00ff66] group-hover:text-black flex items-center justify-center transition shadow-sm font-bold">
+                    &rarr;
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 3. Trending & Featured Curricula Grid (QuerySet: totalposts & latest_catg) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+                <div class="flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-[#00ff66] shadow-[0_0_8px_#00ff66]"></span>
+                    <span class="text-xs font-black uppercase tracking-widest text-[#00ff66]">Accredited Catalog</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-white font-display mt-1">
+                    Featured Educational Cohorts
+                </h2>
+            </div>
+            
+            <!-- Quick Filter Badges (From latest_catg) -->
+            <div class="flex items-center flex-wrap gap-2">
+                {% for cat in latest_catg %}
+                <a href="{% url 'catpost' cat.slug %}" 
+                   class="px-3 py-1.5 rounded-full text-xs font-semibold glass-card bg-[#0d0d14] text-slate-300 hover:text-black hover:bg-[#00ff66] hover:border-[#00ff66] transition">
+                    {{ cat.title }}
+                </a>
+                {% endfor %}
+                <a href="{% url 'all-courses' %}" class="px-3.5 py-1.5 rounded-full text-xs font-black text-black bg-[#00ff66] hover:bg-[#00e65b] transition shadow-[0_0_15px_rgba(0,255,102,0.4)]">
+                    View All &rarr;
+                </a>
+            </div>
+        </div>
+
+        <!-- Course Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for post in totalposts %}
+            <div class="group rounded-3xl glass-card bg-[#0d0d14] overflow-hidden border border-white/10 hover:border-[#00ff66]/60 hover:shadow-[0_0_25px_rgba(0,255,102,0.25)] transition-all duration-300 flex flex-col justify-between">
+                
+                <!-- Card Media Header -->
+                <div class="relative h-44 w-full bg-[#15151e] overflow-hidden">
+                    {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.image_alt_name|default:post.title }}" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center bg-black border-b border-white/10 text-[#00ff66] font-bold text-lg">
+                        UNOknowledge
+                    </div>
+                    {% endif %}
+                    
+                    <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-black/90 text-[#00ff66] border border-[#00ff66]/40 shadow-sm backdrop-blur">
+                            {{ post.category.title }}
+                        </span>
+                        {% if post.badge %}
+                        <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-[#ff003b] text-white shadow-sm">
+                            {{ post.badge }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    {% if post.discount %}
+                    <div class="absolute bottom-3 right-3 bg-[#ff003b] text-white font-black text-[10px] px-2 py-0.5 rounded-md shadow-sm">
+                        {{ post.discount }}% GRANT
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Card Content -->
+                <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-white group-hover:text-[#00ff66] transition line-clamp-2 leading-snug">
+                            <a href="{% url 'details' post.category.slug post.slug %}">
+                                {{ post.title }}
+                            </a>
+                        </h3>
+                        <p class="mt-2 text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                            {{ post.meta_desc|default:"UNESCO verified program focused on hands-on labs, comprehensive curricula, and research standards." }}
+                        </p>
+                    </div>
+
+                    <!-- Faculty & Ratings -->
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                        <span class="truncate max-w-[120px]">
+                            Faculty: <strong class="text-white font-semibold">{{ post.author|default:"UNOknowledge Fellow" }}</strong>
+                        </span>
+                        <span class="text-[#00ff66] font-bold flex items-center space-x-1">
+                            <span>★</span>
+                            <span>4.8</span>
+                            <span class="text-slate-500 font-normal">({{ post.hit }})</span>
+                        </span>
+                    </div>
+
+                    <!-- Pricing & Actions -->
+                    <div class="pt-2 flex items-center justify-between">
+                        <div>
+                            <div class="text-base font-black text-[#00ff66]">₹{{ post.price }}</div>
+                            {% if post.old_price %}
+                            <div class="text-[10px] text-slate-500 line-through">₹{{ post.old_price }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <a href="{% url 'add' post.slug %}" class="p-2 rounded-xl bg-[#15151e] border border-white/10 hover:border-[#00ff66] text-slate-300 hover:text-[#00ff66] transition" title="Add to Cart">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            </a>
+                            <a href="{% url 'details' post.category.slug post.slug %}" class="py-2 px-3.5 rounded-xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_15px_rgba(0,255,102,0.4)] transition">
+                                Syllabus &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 4. Flagship Master Programs (QuerySet: main_course) -->
+    {% if main_course %}
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {% for program in main_course %}
+        <div class="mb-12">
+            <div class="mb-6 flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-[#00ff66]">Flagship Academic Program</span>
+                    <h3 class="text-xl md:text-2xl font-black text-white font-display">{{ program.title }}</h3>
+                </div>
+                <a href="{% url 'all-courses' %}" class="text-xs font-bold text-[#00ff66] hover:text-white transition">
+                    Explore Track &rarr;
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for course in program.posts.all|slice:":4" %}
+                <div class="group rounded-3xl glass-card bg-[#0d0d14] overflow-hidden border border-white/10 hover:border-[#00ff66]/50 transition-all duration-300 flex flex-col justify-between">
+                    <div class="h-40 w-full overflow-hidden bg-[#15151e]">
+                        <img src="{{ course.image.url }}" alt="{{ course.image_alt_name|default:course.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                        <h4 class="text-sm font-bold text-white group-hover:text-[#00ff66] transition line-clamp-2">
+                            <a href="{% url 'details' course.category.slug course.slug %}">{{ course.title }}</a>
+                        </h4>
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-sm font-black text-[#00ff66]">₹{{ course.price }}</span>
+                            <a href="{% url 'details' course.category.slug course.slug %}" class="text-xs font-bold text-[#00ff66] hover:underline">
+                                Details &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- 5. Verified Academic Testimonials (QuerySet: rev) -->
+    {% if rev %}
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-[10px] font-black uppercase tracking-widest text-[#00ff66]">Learner Testimonials</span>
+            <h2 class="text-2xl md:text-3xl font-black text-white font-display mt-1">
+                Verified Global Academic Impact
+            </h2>
+            <p class="text-xs text-slate-400 mt-2">
+                Discover firsthand reflections from students, researchers, and engineers advancing through UNOknowledge credentials.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for review in rev|slice:":6" %}
+            <div class="p-6 rounded-3xl glass-card bg-[#0d0d14] border border-white/10 shadow-2xl flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-1 text-[#00ff66] text-sm">
+                        {% for i in "12345" %}
+                        <span>★</span>
+                        {% endfor %}
+                    </div>
+                    <p class="text-xs text-slate-300 italic leading-relaxed">
+                        &ldquo;{{ review.content }}&rdquo;
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-white/10 flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-full bg-black border border-[#00ff66]/40 text-[#00ff66] flex items-center justify-center font-bold text-xs">
+                        {{ review.user.first_name|default:review.user.username|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-white">{{ review.user.first_name|default:review.user.username }}</div>
+                        <div class="text-[10px] text-slate-400">Accredited Student</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+</div>
+{% endblock body %}

@@ -1,0 +1,156 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="h-full bg-black">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>UNESCO Accreditation Certificate | {{ posts.title }}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS with Black, Neon Green, Red, White Tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                black: '#000000',
+                dark: '#07070a',
+                surface: '#0d0d12',
+                card: '#121218',
+                border: 'rgba(255, 255, 255, 0.12)',
+              },
+              neon: {
+                green: '#00ff66',
+                'green-hover': '#00e65b',
+                'green-glow': 'rgba(0, 255, 102, 0.4)',
+                red: '#ff003b',
+                'red-hover': '#e60035',
+                'red-glow': 'rgba(255, 0, 59, 0.4)',
+              }
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              display: ['"Space Grotesk"', 'sans-serif'],
+              serif: ['"Cinzel"', 'serif'],
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      @media print {
+        body { background: white !important; color: black !important; }
+        .no-print { display: none !important; }
+        .cert-card { border: 4px double #000 !important; color: black !important; box-shadow: none !important; }
+      }
+      .glass-card-cert {
+        background: radial-gradient(circle at 50% 20%, rgba(15, 25, 20, 0.95), rgba(5, 5, 8, 0.98));
+        border: 2px solid rgba(0, 255, 102, 0.35);
+        box-shadow: 0 0 50px -10px rgba(0, 255, 102, 0.2);
+      }
+    </style>
+</head>
+
+<body class="min-h-full font-sans text-white antialiased bg-black flex flex-col justify-between p-4 sm:p-8 selection:bg-[#00ff66] selection:text-black">
+
+    <!-- Top Action Bar -->
+    <div class="max-w-4xl mx-auto w-full flex items-center justify-between pb-6 no-print">
+        <a href="{% url 'userhome' %}" class="py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-black border border-white/20 hover:border-[#00ff66] transition">
+            &larr; Return to Dashboard
+        </a>
+
+        <button onclick="window.print();" class="py-2.5 px-6 rounded-xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_20px_rgba(0,255,102,0.4)] transition uppercase tracking-wider flex items-center space-x-2">
+            <svg class="w-4 h-4 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Download & Print Diploma (PDF)</span>
+        </button>
+    </div>
+
+    <!-- Certificate Document Frame -->
+    <main class="max-w-4xl mx-auto w-full cert-card glass-card-cert rounded-3xl p-8 sm:p-14 text-center space-y-8 relative overflow-hidden">
+        
+        <!-- Ambient Watermark -->
+        <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none select-none">
+            <span class="text-6xl font-serif font-black tracking-widest text-[#00ff66]">UNESCO</span>
+        </div>
+
+        <!-- Certificate Border Ornament -->
+        <div class="space-y-3 relative z-10">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#00ff66]/15 border border-[#00ff66]/40 text-[#00ff66] text-xs font-bold uppercase tracking-widest">
+                <span>UNESCO Open Education Initiative</span>
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white font-serif uppercase pt-2">
+                Certificate of Completion
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto tracking-wide">
+                This official credential certifies that the undersigned candidate scholar has satisfied all rigorous academic standards, project curricula, and examination modules.
+            </p>
+        </div>
+
+        <!-- Candidate Awardee Section -->
+        <div class="py-6 space-y-3 relative z-10 border-y border-white/10">
+            <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Awarded With Highest Honors To</div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-[#00ff66] font-display">
+                {{ customerName|title }} {{ customerNamelast|title }}
+            </div>
+            <div class="text-xs text-slate-400 font-mono">
+                Verified Scholar Email: {{ customerEmail }}
+            </div>
+        </div>
+
+        <!-- Curriculum Mastery Description -->
+        <div class="space-y-3 relative z-10">
+            <p class="text-sm text-slate-300">
+                In formal recognition of successful matriculation and mastery of:
+            </p>
+            <div class="text-2xl sm:text-3xl font-black text-white font-serif">
+                {{ posts.title }}
+            </div>
+            <p class="text-xs text-slate-500 max-w-lg mx-auto">
+                Accredited under the UNOknowledge Academic Framework in compliance with UN Sustainable Development Goal 4 (Quality & Equitable Education).
+            </p>
+        </div>
+
+        <!-- Certificate Signature & Seals Grid -->
+        <div class="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 items-end relative z-10 border-t border-white/10">
+            
+            <div class="text-left space-y-1">
+                <div class="text-lg font-serif italic text-slate-300">Audrey Azoulay</div>
+                <div class="h-0.5 w-32 bg-[#00ff66]"></div>
+                <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">UNESCO General Directorate</div>
+            </div>
+
+            <!-- Golden / Neon Green Holographic Seal -->
+            <div class="flex flex-col items-center justify-center space-y-1">
+                <div class="w-16 h-16 rounded-full border-2 border-[#00ff66] bg-black flex items-center justify-center text-[#00ff66] shadow-[0_0_20px_rgba(0,255,102,0.4)]">
+                    <svg class="w-8 h-8 text-[#00ff66]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"/></svg>
+                </div>
+                <div class="text-[9px] uppercase font-black tracking-widest text-[#00ff66]">
+                    VERIFIED &bull; ISO-9001
+                </div>
+            </div>
+
+            <div class="text-right space-y-1">
+                <div class="text-lg font-serif italic text-slate-300">Dr. Elena Rostova</div>
+                <div class="h-0.5 w-32 bg-[#00ff66] ml-auto"></div>
+                <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">UNOknowledge Academic Council</div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 text-xs text-slate-600 no-print">
+        &copy; {% now "Y" %} UNOknowledge Initiative. Certified under UNESCO Open Education Standards.
+    </footer>
+
+</body>
+</html>

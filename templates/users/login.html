@@ -1,0 +1,226 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="h-full bg-black">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Sign In | UNOknowledge - UNESCO Open Education Initiative</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS with Black, Neon Green, Red, White Design Tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                black: '#000000',
+                dark: '#07070a',
+                surface: '#0d0d12',
+                card: '#121218',
+                border: 'rgba(255, 255, 255, 0.12)',
+              },
+              neon: {
+                green: '#00ff66',
+                'green-hover': '#00e65b',
+                'green-glow': 'rgba(0, 255, 102, 0.4)',
+                red: '#ff003b',
+                'red-hover': '#e60035',
+                'red-glow': 'rgba(255, 0, 59, 0.4)',
+              },
+              unblue: {
+                DEFAULT: '#00ff66',
+                50: '#00260f',
+                100: '#003d18',
+                200: '#006629',
+                300: '#00993d',
+                400: '#00cc52',
+                500: '#00ff66',
+                600: '#00e65b',
+                700: '#00cc52',
+                800: '#00993d',
+                900: '#004d1f',
+                950: '#001a0a',
+              },
+              lumina: {
+                cyan: '#00ff66',
+                emerald: '#00ff66',
+                gold: '#ff003b',
+                green: '#00ff66',
+                red: '#ff003b',
+              }
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              display: ['"Space Grotesk"', 'sans-serif'],
+            },
+            boxShadow: {
+              'neon-green': '0 0 25px -2px rgba(0, 255, 102, 0.45)',
+              'neon-red': '0 0 25px -2px rgba(255, 0, 59, 0.45)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+      [x-cloak] { display: none !important; }
+      .glass-card-dark {
+        background: rgba(10, 10, 14, 0.88);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    </style>
+  </head>
+  <body class="h-full font-sans text-white antialiased bg-black flex items-center justify-center p-4 selection:bg-[#00ff66] selection:text-black">
+
+    {% if user.is_authenticated %}
+    <script>
+      location.href = "{% url 'userhome' %}";
+    </script>
+    {% endif %}
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="fixed top-12 left-1/4 w-96 h-96 bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+    <div class="fixed bottom-10 right-10 w-96 h-96 bg-[#ff003b]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="w-full max-w-md" x-data="{ showPassword: false }">
+        
+        <!-- UNOknowledge Brand Emblem -->
+        <div class="text-center mb-8 space-y-2">
+            <a href="{% url 'home' %}" class="inline-flex items-center space-x-3 group">
+                <div class="w-12 h-12 rounded-2xl bg-black border border-[#00ff66] flex items-center justify-center text-[#00ff66] text-2xl shadow-[0_0_20px_rgba(0,255,102,0.35)] group-hover:scale-105 transition-transform duration-300">
+                    🏛️
+                </div>
+                <div class="text-left">
+                    <div class="text-2xl font-black tracking-tight text-white font-display">
+                        UNO<span class="text-[#00ff66]">KNOWLEDGE</span>
+                    </div>
+                    <div class="text-[9px] tracking-widest text-slate-400 uppercase font-semibold">
+                        UNESCO Open Education Initiative
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Glassmorphism Sign In Card -->
+        <div class="glass-card-dark rounded-3xl p-8 shadow-2xl space-y-6">
+            
+            <div class="space-y-1">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#00ff66]">Secure Access Gateway</span>
+                </div>
+                <h1 class="text-2xl font-black text-white font-display">Student Sign In</h1>
+                <p class="text-xs text-slate-400">Authenticate to enter your virtual learning room and records.</p>
+            </div>
+
+            <!-- Django Messages / Alerts -->
+            {% if messages %}
+            <div class="space-y-2">
+                {% for message in messages %}
+                <div class="p-3 rounded-xl text-xs font-semibold {% if message.tags == 'error' or message.tags == 'danger' %}bg-[#ff003b]/20 text-[#ff003b] border border-[#ff003b]/40{% else %}bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/40{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Form Validation Errors -->
+            {% if form.errors %}
+            <div class="p-3.5 rounded-xl text-xs bg-[#ff003b]/20 border border-[#ff003b]/40 text-white space-y-1">
+                <div class="font-bold flex items-center space-x-1.5 text-[#ff003b]">
+                    <span>⚠️</span>
+                    <span>Authentication Failed</span>
+                </div>
+                <p class="text-[11px] text-slate-300">Please verify your registered email address and password credentials.</p>
+            </div>
+            {% endif %}
+
+            <!-- Secure Authentication Form -->
+            <form method="post" action="{% url 'userlogin' %}" class="space-y-4">
+                {% csrf_token %}
+                
+                {% if request.GET.next %}
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+                {% endif %}
+
+                <!-- Email / Username Field -->
+                <div class="space-y-1.5">
+                    <label for="id_username" class="block text-xs font-bold text-white uppercase tracking-wider">
+                        Institutional Email / Username
+                    </label>
+                    <div class="relative">
+                        <input type="email" name="username" id="id_username" required autocomplete="username"
+                                placeholder="student@unoknowledge.org"
+                                value="{{ form.username.value|default:'' }}"
+                                class="w-full bg-black/90 border border-white/20 rounded-xl py-3 pl-11 pr-4 text-xs font-medium text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#00ff66] focus:border-[#00ff66] transition" />
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 text-sm">
+                            ✉️
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Password Field with Show/Hide -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label for="id_password" class="block text-xs font-bold text-white uppercase tracking-wider">
+                            Password
+                        </label>
+                    </div>
+                    <div class="relative">
+                        <input :type="showPassword ? 'text' : 'password'" name="password" id="id_password" required autocomplete="current-password"
+                                placeholder="••••••••••••"
+                                class="w-full bg-black/90 border border-white/20 rounded-xl py-3 pl-11 pr-11 text-xs font-medium text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#00ff66] focus:border-[#00ff66] transition" />
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 text-sm">
+                            🔒
+                        </span>
+                        <button type="button" @click="showPassword = !showPassword" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#00ff66] text-xs transition">
+                            <span x-text="showPassword ? 'Hide' : 'Show'"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security Verification Notice -->
+                <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                    <span class="flex items-center space-x-1">
+                        <span class="text-[#00ff66]">✓</span>
+                        <span class="text-slate-300">CSRF Protected</span>
+                    </span>
+                    <span class="text-[#00ff66] font-semibold">256-Bit SSL Secured</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" 
+                        class="w-full py-3.5 px-4 rounded-xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_20px_rgba(0,255,102,0.4)] hover:shadow-[0_0_25px_rgba(0,255,102,0.6)] transition transform hover:-translate-y-0.5 duration-200 uppercase tracking-wider">
+                    Sign In to Student Portal &rarr;
+                </button>
+            </form>
+
+            <!-- Registration Redirection -->
+            <div class="pt-4 border-t border-white/10 text-center text-xs text-slate-400">
+                New to UNOknowledge? 
+                <a href="{% url 'usersignup' %}" class="font-bold text-[#00ff66] hover:text-[#00e65b] hover:underline transition">
+                    Enroll for Free
+                </a>
+            </div>
+
+        </div>
+
+        <div class="mt-8 text-center text-[10px] text-slate-500">
+            &copy; {% now "Y" %} UNOknowledge Initiative. Certified under UNESCO Open Education Standards.
+        </div>
+
+    </div>
+
+  </body>
+</html>

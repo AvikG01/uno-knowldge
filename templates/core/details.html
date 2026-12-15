@@ -1,0 +1,439 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ posts.title }} | UNOknowledge - UNESCO Open Education Initiative{% endblock title %}
+
+{% block body %}
+<!-- UNOknowledge: Cyber Course Details & Syllabus Suite (Black, Neon Green, Red, White) -->
+<div x-data="{
+    activeTab: 'curriculum',
+    videoModalOpen: false,
+    selectedVideoId: ''
+}" class="relative overflow-hidden font-sans text-white bg-black">
+
+    <!-- Ambient Lighting Depth Orbs -->
+    <div class="absolute top-10 left-10 w-96 h-96 bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+    <div class="absolute top-96 right-10 w-[32rem] h-[32rem] bg-[#ff003b]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- 1. Hero Section -->
+    <section class="bg-black text-white pt-10 pb-20 border-b border-white/10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Breadcrumbs -->
+            <nav class="flex items-center space-x-2 text-xs font-semibold text-slate-400 mb-6">
+                <a href="{% url 'home' %}" class="hover:text-white transition">Home</a>
+                <span>&rsaquo;</span>
+                <a href="{% url 'allcatpost' posts.category.slug %}" class="hover:text-white transition">{{ posts.category.title }}</a>
+                <span>&rsaquo;</span>
+                <span class="text-white truncate max-w-xs">{{ posts.title }}</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Details Header (8 Cols) -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-black text-[#00ff66] border border-[#00ff66]/40 shadow-[0_0_12px_rgba(0,255,102,0.3)]">
+                            🏛️ {{ posts.category.title }}
+                        </span>
+                        {% if posts.badge %}
+                        <span class="px-3 py-1 rounded-full text-[10px] font-black bg-[#ff003b] text-white shadow-[0_0_12px_rgba(255,0,59,0.4)]">
+                            {{ posts.badge }}
+                        </span>
+                        {% endif %}
+                        <span class="px-3 py-1 rounded-full text-[10px] font-bold bg-[#15151e] text-slate-300 border border-white/10">
+                            UNESCO SDG-4 Verified
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-5xl font-black text-white font-display tracking-tight leading-tight">
+                        {{ posts.title }}
+                    </h1>
+
+                    <!-- Rating & Learners Metrics -->
+                    <div class="flex flex-wrap items-center gap-6 text-xs text-slate-300 border-y border-white/10 py-3">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="text-[#00ff66] font-bold text-sm">★★★★★</span>
+                            <span class="font-bold text-white">4.8</span>
+                            <span class="text-slate-400">({{ reviews.count }} verified reviews)</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <span class="text-[#00ff66] font-bold">👁️ {{ posts.hit }}</span>
+                            <span>Learners Visited</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <span class="text-[#00ff66] font-bold">📜 ISO-Accredited</span>
+                            <span>Digital Diploma</span>
+                        </div>
+                    </div>
+
+                    <!-- Course Synopsis -->
+                    <div class="text-xs md:text-sm text-slate-300 leading-relaxed max-w-2xl prose prose-invert prose-p:my-2">
+                        {{ posts.desc|safe }}
+                    </div>
+
+                    <!-- Video Preview Frame (If Available) -->
+                    {% if posts.youtube %}
+                    <div class="pt-4">
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#00ff66] mb-2">Program Trailer & Methodology</div>
+                        <div class="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-black max-w-2xl">
+                            <iframe src="{{ posts.youtube }}" 
+                                    class="w-full h-full" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Right Sticky Enrollment & Tuition Card (4 Cols) -->
+                <div class="lg:col-span-4 lg:sticky lg:top-24">
+                    <div class="glass-card-dark bg-[#0a0a0f] rounded-3xl p-6 md:p-8 shadow-2xl border border-white/15 space-y-6">
+                        
+                        <div class="space-y-1">
+                            <div class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Standard Academic Tuition</div>
+                            <div class="flex items-baseline space-x-3">
+                                <span class="text-3xl font-black text-[#00ff66] font-display">₹{{ posts.price }}</span>
+                                {% if posts.old_price %}
+                                <span class="text-sm text-slate-500 line-through">₹{{ posts.old_price }}</span>
+                                {% endif %}
+                                {% if posts.discount %}
+                                <span class="px-2 py-0.5 rounded text-[10px] font-black bg-[#ff003b] text-white">
+                                    {{ posts.discount }}% SUBSIDY
+                                </span>
+                                {% endif %}
+                            </div>
+                            {% if posts.emi_start_price %}
+                            <p class="text-[11px] text-slate-400 pt-1">
+                                No-cost educational installment starts at <strong class="text-[#00ff66]">₹{{ posts.emi_start_price }}/mo</strong>
+                            </p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Direct Enrollment Action -->
+                        <div class="space-y-3">
+                            <a href="{% url 'add' posts.slug %}" 
+                               class="w-full flex items-center justify-center py-4 px-6 rounded-2xl font-extrabold text-sm text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_25px_rgba(0,255,102,0.4)] transition transform hover:-translate-y-0.5">
+                                Enroll in Active Cohort &rarr;
+                            </a>
+                            <p class="text-center text-[10px] text-slate-400">
+                                🔒 Secure SSL payment via Razorpay. Immediate course access.
+                            </p>
+                        </div>
+
+                        <!-- Program Inclusions Checklist -->
+                        <div class="pt-4 border-t border-white/10 space-y-3 text-xs text-slate-300">
+                            <div class="font-bold text-white text-xs">Included with Enrollment:</div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-[#00ff66]">✓</span>
+                                <span>Full interactive syllabus & video modules</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-[#00ff66]">✓</span>
+                                <span>Instructor-led live batch scheduling</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-[#00ff66]">✓</span>
+                                <span>UNESCO verified diploma certificate</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-[#00ff66]">✓</span>
+                                <span>Lifetime research forum access</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Educational Pillars (QuerySet fields: why1, why2, why3) -->
+    {% if posts.why_title or posts.why1 or posts.why2 or posts.why3 %}
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-[10px] font-black uppercase tracking-widest text-[#00ff66]">Educational Advantage</span>
+            <h2 class="text-2xl md:text-3xl font-black text-white font-display mt-1">
+                {{ posts.why_title|default:"Why Study With UNOknowledge" }}
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% if posts.why1 %}
+            <div class="p-8 rounded-3xl glass-card bg-[#0d0d14] border border-white/10 shadow-2xl space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-black border border-[#00ff66]/40 text-[#00ff66] flex items-center justify-center text-xl font-bold">
+                    🏛️
+                </div>
+                <div class="text-xs text-slate-300 leading-relaxed prose prose-invert">
+                    {{ posts.why1|safe }}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if posts.why2 %}
+            <div class="p-8 rounded-3xl glass-card bg-[#0d0d14] border border-white/10 shadow-2xl space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-black border border-[#00ff66]/40 text-[#00ff66] flex items-center justify-center text-xl font-bold">
+                    🌐
+                </div>
+                <div class="text-xs text-slate-300 leading-relaxed prose prose-invert">
+                    {{ posts.why2|safe }}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if posts.why3 %}
+            <div class="p-8 rounded-3xl glass-card bg-[#0d0d14] border border-white/10 shadow-2xl space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-black border border-[#ff003b]/40 text-[#ff003b] flex items-center justify-center text-xl font-bold">
+                    📜
+                </div>
+                <div class="text-xs text-slate-300 leading-relaxed prose prose-invert">
+                    {{ posts.why3|safe }}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- 3. Interactive Tabbed Syllabus Suite (Alpine.js Island) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Tab Navigation Bar -->
+        <div class="flex items-center space-x-2 border-b border-white/10 overflow-x-auto pb-px mb-8 text-xs font-bold scrollbar-none">
+            <button @click="activeTab = 'curriculum'" 
+                    :class="activeTab === 'curriculum' ? 'border-[#00ff66] text-[#00ff66] bg-[#00ff66]/10' : 'border-transparent text-slate-400 hover:text-white'"
+                    class="py-3 px-5 border-b-2 rounded-t-xl transition whitespace-nowrap">
+                📚 Curriculum ({{ curriculam.count }})
+            </button>
+            <button @click="activeTab = 'schedule'" 
+                    :class="activeTab === 'schedule' ? 'border-[#00ff66] text-[#00ff66] bg-[#00ff66]/10' : 'border-transparent text-slate-400 hover:text-white'"
+                    class="py-3 px-5 border-b-2 rounded-t-xl transition whitespace-nowrap">
+                🗓️ Batch Schedules ({{ time.count }})
+            </button>
+            {% if videos %}
+            <button @click="activeTab = 'videos'" 
+                    :class="activeTab === 'videos' ? 'border-[#00ff66] text-[#00ff66] bg-[#00ff66]/10' : 'border-transparent text-slate-400 hover:text-white'"
+                    class="py-3 px-5 border-b-2 rounded-t-xl transition whitespace-nowrap">
+                🎥 Lecture Previews ({{ videos.count }})
+            </button>
+            {% endif %}
+            {% if features %}
+            <button @click="activeTab = 'features'" 
+                    :class="activeTab === 'features' ? 'border-[#00ff66] text-[#00ff66] bg-[#00ff66]/10' : 'border-transparent text-slate-400 hover:text-white'"
+                    class="py-3 px-5 border-b-2 rounded-t-xl transition whitespace-nowrap">
+                ✨ Key Highlights
+            </button>
+            {% endif %}
+            {% if faqs %}
+            <button @click="activeTab = 'faqs'" 
+                    :class="activeTab === 'faqs' ? 'border-[#00ff66] text-[#00ff66] bg-[#00ff66]/10' : 'border-transparent text-slate-400 hover:text-white'"
+                    class="py-3 px-5 border-b-2 rounded-t-xl transition whitespace-nowrap">
+                ❓ FAQ ({{ faqs.count }})
+            </button>
+            {% endif %}
+            <button @click="activeTab = 'reviews'" 
+                    :class="activeTab === 'reviews' ? 'border-[#00ff66] text-[#00ff66] bg-[#00ff66]/10' : 'border-transparent text-slate-400 hover:text-white'"
+                    class="py-3 px-5 border-b-2 rounded-t-xl transition whitespace-nowrap">
+                💬 Reviews ({{ reviews.count }})
+            </button>
+        </div>
+
+        <!-- Tab 1: Curriculum Syllabus Accordion (QuerySet: curriculam) -->
+        <div x-show="activeTab === 'curriculum'" x-transition class="space-y-4 max-w-4xl">
+            <h3 class="text-xl font-black text-white font-display mb-4">Syllabus Breakdown</h3>
+            
+            {% for item in curriculam %}
+            <div x-data="{ open: false }" class="rounded-2xl glass-card bg-[#0d0d14] border border-white/10 overflow-hidden shadow-sm">
+                <button type="button" @click="open = !open" 
+                        class="w-full flex items-center justify-between p-5 text-left bg-black hover:bg-white/5 transition">
+                    <div class="flex items-center space-x-3">
+                        <span class="w-7 h-7 rounded-lg bg-black border border-[#00ff66]/40 text-[#00ff66] flex items-center justify-center font-bold text-xs">
+                            {{ forloop.counter }}
+                        </span>
+                        <span class="text-sm font-bold text-white">{{ item.title }}</span>
+                    </div>
+                    <span class="text-slate-400 text-xs transform transition-transform" :class="open ? 'rotate-180' : ''">▼</span>
+                </button>
+                <div x-show="open" x-cloak class="p-6 bg-[#09090d] border-t border-white/10 text-xs text-slate-300 leading-relaxed prose prose-invert max-w-none">
+                    {{ item.content|safe }}
+                </div>
+            </div>
+            {% empty %}
+            <div class="py-12 text-center text-xs text-slate-500 glass-card bg-[#0d0d14] rounded-2xl">
+                Curriculum syllabus documentation is being finalized by course faculty.
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Tab 2: Batch Timings (QuerySet: time) -->
+        <div x-show="activeTab === 'schedule'" x-transition class="max-w-4xl space-y-4">
+            <h3 class="text-xl font-black text-white font-display mb-4">Instructor-Led Live Batch Schedule</h3>
+            
+            <div class="glass-card bg-[#0d0d14] rounded-3xl border border-white/10 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-black text-[#00ff66] font-bold uppercase tracking-wider text-[10px] border-b border-white/10">
+                            <tr>
+                                <th class="py-4 px-6">Cohort Start Date</th>
+                                <th class="py-4 px-6">Schedule Format</th>
+                                <th class="py-4 px-6">Timings & Availability</th>
+                                <th class="py-4 px-6 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            {% for schedule in time %}
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-4 px-6 font-bold text-white">{{ schedule.date }}</td>
+                                <td class="py-4 px-6 text-slate-400">{{ schedule.day_duration }}</td>
+                                <td class="py-4 px-6">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#ff003b]/20 text-[#ff003b] border border-[#ff003b]/40">
+                                        {{ schedule.time_duration1 }} - {{ schedule.time_duration2 }} (IST)
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6 text-right">
+                                    <a href="{% url 'add' posts.slug %}" class="py-1.5 px-3 rounded-lg text-xs font-black text-black bg-[#00ff66] hover:bg-[#00e65b] transition">
+                                        Enroll
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="py-8 text-center text-slate-500">Next batch schedule will be announced shortly.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Video Previews (QuerySet: videos) -->
+        {% if videos %}
+        <div x-show="activeTab === 'videos'" x-transition class="max-w-4xl space-y-4">
+            <h3 class="text-xl font-black text-white font-display mb-4">Sample Recorded Modules</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {% for vid in videos %}
+                <div class="p-5 rounded-2xl glass-card bg-[#0d0d14] border border-white/10 space-y-3">
+                    <div class="aspect-video rounded-xl overflow-hidden bg-black shadow-md border border-white/10">
+                        <iframe src="https://www.youtube.com/embed/{{ vid.video_id }}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div>
+                        <span class="text-[9px] font-black uppercase tracking-wider text-[#00ff66]">Lecture #{{ vid.serial_number }}</span>
+                        <h4 class="text-sm font-bold text-white">{{ vid.title }}</h4>
+                        {% if vid.desc %}
+                        <div class="text-xs text-slate-400 mt-1 prose prose-invert">{{ vid.desc|safe }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Tab 4: Features (QuerySet: features) -->
+        {% if features %}
+        <div x-show="activeTab === 'features'" x-transition class="max-w-4xl space-y-4">
+            <h3 class="text-xl font-black text-white font-display mb-4">Course Highlights</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {% for feat in features %}
+                <div class="p-6 rounded-2xl glass-card bg-[#0d0d14] border border-white/10 space-y-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-6 h-6 rounded-full bg-[#00ff66]/20 text-[#00ff66] flex items-center justify-center text-xs font-bold">✓</span>
+                        <h4 class="text-sm font-bold text-white">{{ feat.title|safe }}</h4>
+                    </div>
+                    <div class="text-xs text-slate-400 prose prose-invert">{{ feat.content|safe }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Tab 5: FAQs (QuerySet: faqs) -->
+        {% if faqs %}
+        <div x-show="activeTab === 'faqs'" x-transition class="max-w-4xl space-y-4">
+            <h3 class="text-xl font-black text-white font-display mb-4">Frequently Asked Questions</h3>
+            
+            {% for q in faqs %}
+            <div x-data="{ open: false }" class="rounded-2xl glass-card bg-[#0d0d14] border border-white/10 overflow-hidden shadow-sm">
+                <button type="button" @click="open = !open" class="w-full flex items-center justify-between p-5 text-left bg-black hover:bg-white/5 transition">
+                    <span class="text-xs font-bold text-white">{{ q.title }}</span>
+                    <span class="text-slate-400 text-xs transform transition-transform" :class="open ? 'rotate-180' : ''">▼</span>
+                </button>
+                <div x-show="open" x-cloak class="p-6 bg-[#09090d] border-t border-white/10 text-xs text-slate-300 leading-relaxed prose prose-invert">
+                    {{ q.content|safe }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Tab 6: Reviews & Ratings (QuerySet: reviews & Submission form) -->
+        <div x-show="activeTab === 'reviews'" x-transition class="max-w-4xl space-y-8">
+            <h3 class="text-xl font-black text-white font-display">Student Ratings & Feedback</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {% for r in reviews %}
+                <div class="p-6 rounded-2xl glass-card bg-[#0d0d14] border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-7 h-7 rounded-full bg-black border border-[#00ff66]/40 text-[#00ff66] flex items-center justify-center font-bold text-xs">
+                                {{ r.user.first_name|default:r.user.username|slice:":1"|upper }}
+                            </div>
+                            <span class="text-xs font-bold text-white">{{ r.user.first_name|default:r.user.username }}</span>
+                        </div>
+                        <span class="text-[#00ff66] text-xs font-bold">
+                            {% if r.stars == 1 %}★☆☆☆☆
+                            {% elif r.stars == 2 %}★★☆☆☆
+                            {% elif r.stars == 3 %}★★★☆☆
+                            {% elif r.stars == 4 %}★★★★☆
+                            {% elif r.stars == 5 %}★★★★★
+                            {% endif %}
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">{{ r.content }}</p>
+                </div>
+                {% empty %}
+                <div class="col-span-full py-8 text-center text-xs text-slate-500 glass-card bg-[#0d0d14] rounded-2xl">
+                    No student reviews yet. Be the first to review after enrollment!
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Review Submission Form (For Authenticated Students) -->
+            {% if user.is_authenticated %}
+            <div class="p-8 rounded-3xl glass-card bg-[#0d0d14] border border-white/15 shadow-2xl">
+                <h4 class="text-base font-bold text-white mb-4">Submit Verified Student Review</h4>
+                <form method="post" action="." class="space-y-4">
+                    {% csrf_token %}
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1">Rating Stars</label>
+                        <select name="stars" class="bg-[#15151e] border border-white/15 rounded-xl py-2 px-3 text-xs font-semibold text-white focus:ring-2 focus:ring-[#00ff66] focus:outline-none">
+                            <option value="5" selected>5 Stars - Outstanding</option>
+                            <option value="4">4 Stars - Very Good</option>
+                            <option value="3">3 Stars - Satisfactory</option>
+                            <option value="2">2 Stars - Needs Improvement</option>
+                            <option value="1">1 Star - Poor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1">Your Review Feedback</label>
+                        <textarea name="content" rows="4" placeholder="Detail your experience with course lectures, curriculum, and faculty..." 
+                                  class="w-full bg-[#15151e] border border-white/15 rounded-2xl p-4 text-xs font-medium text-white placeholder-slate-500 focus:ring-2 focus:ring-[#00ff66] focus:outline-none" required></textarea>
+                    </div>
+                    <button type="submit" class="py-3 px-6 rounded-xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_20px_rgba(0,255,102,0.4)] transition">
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+
+    </section>
+
+</div>
+{% endblock body %}

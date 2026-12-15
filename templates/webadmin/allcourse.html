@@ -1,0 +1,91 @@
+{% extends 'webadmin/base.html' %}
+{% load static %}
+
+{% block title %}Main Courses Registry{% endblock title %}
+
+{% block body %}
+<div class="space-y-6" x-data="{ searchQuery: '' }">
+    
+    <!-- Header Command Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-lumina-cyan uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-lumina-blue"></span>
+                <span>Program Structures</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-white mt-1">Main Courses Directory</h1>
+            <p class="text-xs text-slate-400 mt-0.5">Top-level academic programs and master curriculum branches.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="{% url 'addcourse' %}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lumina-blue hover:bg-lumina-blue-hover text-white text-xs font-bold shadow-lg shadow-lumina-blue/25 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Add Main Course</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Search & Counter -->
+    <div class="glass-panel p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="relative w-full sm:w-96">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <input type="text" 
+                   x-model="searchQuery" 
+                   placeholder="Filter programs by name..." 
+                   class="!pl-10 !py-2 !text-xs !bg-slate-900/90 !border-slate-800">
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>Registered Programs:</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-white font-mono font-bold">{{ course|length }}</span>
+        </div>
+    </div>
+
+    <!-- Data Table Container -->
+    <div class="glass-panel rounded-2xl overflow-hidden shadow-2xl">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-900/80 border-b border-slate-800 text-slate-400 font-semibold uppercase text-[10px] tracking-wider">
+                    <tr>
+                        <th class="px-6 py-4">Program Title</th>
+                        <th class="px-6 py-4 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60 font-medium">
+                    {% for i in course %}
+                    <tr class="hover:bg-slate-900/40 transition"
+                        x-show="searchQuery === '' || '{{ i.title|lower }}'.includes(searchQuery.toLowerCase())">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-lumina-blue/15 text-lumina-cyan flex items-center justify-center font-bold text-xs border border-lumina-blue/30 shrink-0">
+                                    {{ forloop.counter }}
+                                </div>
+                                <div class="text-white font-bold text-sm">{{ i.title|title }}</div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="inline-flex items-center gap-1.5">
+                                <a href="{% url 'editcourse' i.id %}" title="Edit Program" class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-lumina-blue hover:bg-lumina-blue/20 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                                </a>
+                                <a href="{% url 'deletecourse' i.id %}" onclick="return confirm('Confirm deletion of program: {{ i.title|escapejs }}?');" title="Delete Program" class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-rose-400 hover:border-rose-500/50 hover:bg-rose-950/40 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="2" class="px-6 py-12 text-center text-slate-500">
+                            No main courses recorded. <a href="{% url 'addcourse' %}" class="text-lumina-cyan hover:underline font-bold">Add a main course</a>.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock body %}

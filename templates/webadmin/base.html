@@ -1,0 +1,301 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950">
+<head>
+    <meta charset="utf-8" />
+    <title>UNOknowledge Command Center | {% block title %}Institutional Administration{% endblock title %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UNOknowledge UNESCO Open Education Initiative - Institutional Administration and Academic Command Center">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#000000',
+                            dark: '#07070a',
+                            surface: '#0d0d12',
+                            card: '#121218',
+                            border: 'rgba(255, 255, 255, 0.12)',
+                        },
+                        neon: {
+                            green: '#00ff66',
+                            'green-hover': '#00e65b',
+                            'green-glow': 'rgba(0, 255, 102, 0.4)',
+                            red: '#ff003b',
+                            'red-hover': '#e60035',
+                            'red-glow': 'rgba(255, 0, 59, 0.4)',
+                        },
+                        lumina: {
+                            blue: '#00ff66',
+                            'blue-hover': '#00e65b',
+                            'blue-light': '#00260f',
+                            cyan: '#00ff66',
+                            dark: '#000000',
+                            surface: '#08080c',
+                            border: 'rgba(255, 255, 255, 0.12)',
+                            card: 'rgba(10, 10, 15, 0.9)',
+                            red: '#ff003b',
+                            green: '#00ff66',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    boxShadow: {
+                        'neon-green': '0 0 25px -2px rgba(0, 255, 102, 0.45)',
+                        'neon-red': '0 0 25px -2px rgba(255, 0, 59, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00ff66;
+        }
+
+        /* Ambient Glow & Glassmorphism */
+        .glass-panel {
+            background: rgba(10, 10, 15, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .glass-panel-hover:hover {
+            border-color: rgba(0, 255, 102, 0.6);
+            box-shadow: 0 0 25px -5px rgba(0, 255, 102, 0.3);
+        }
+
+        /* Crispy Forms & Global Inputs Styling in Dark Command Mode */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+        .form-control, 
+        input[type="text"], 
+        input[type="number"], 
+        input[type="email"], 
+        input[type="password"], 
+        input[type="url"], 
+        textarea, 
+        select {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.85) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            border-radius: 0.75rem !important;
+            padding: 0.65rem 1rem !important;
+            font-size: 0.875rem !important;
+            color: #ffffff !important;
+            transition: all 0.2s ease;
+            outline: none !important;
+        }
+        .form-control:focus, 
+        input:focus, 
+        textarea:focus, 
+        select:focus {
+            border-color: #00ff66 !important;
+            box-shadow: 0 0 0 3px rgba(0, 255, 102, 0.25) !important;
+            background-color: rgba(5, 5, 8, 0.95) !important;
+        }
+        /* File inputs */
+        input[type="file"] {
+            background-color: rgba(0, 0, 0, 0.6) !important;
+            border: 1px dashed rgba(255, 255, 255, 0.25) !important;
+            border-radius: 0.75rem !important;
+            padding: 0.75rem !important;
+            color: #94a3b8 !important;
+        }
+        input[type="file"]::file-selector-button {
+            background: #00ff66;
+            color: #000000;
+            border: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            margin-right: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        input[type="file"]::file-selector-button:hover {
+            background: #00e65b;
+        }
+        /* Checkboxes & Radios */
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.5rem;
+        }
+        .form-check-input, input[type="checkbox"] {
+            width: 1.15rem;
+            height: 1.15rem;
+            border-radius: 0.35rem;
+            background-color: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            accent-color: #00ff66;
+            cursor: pointer;
+        }
+        .form-check-label {
+            font-size: 0.875rem;
+            color: #ffffff;
+            cursor: pointer;
+        }
+        /* Buttons generated inside forms */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.5rem;
+            background-color: #00ff66;
+            color: #000000;
+            font-weight: 800;
+            font-size: 0.875rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 14px rgba(0, 255, 102, 0.4);
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .btn-primary:hover {
+            background-color: #00e65b;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 255, 102, 0.55);
+        }
+        /* Crispy errors & help texts */
+        .help-block, .form-text {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 0.35rem;
+        }
+        .invalid-feedback, .text-danger {
+            font-size: 0.75rem;
+            color: #ff003b !important;
+            margin-top: 0.25rem;
+            font-weight: 600;
+        }
+        /* CKEditor adjustments */
+        .django-ckeditor-widget {
+            width: 100% !important;
+            display: block !important;
+        }
+        .cke {
+            border-radius: 0.75rem !important;
+            overflow: hidden !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        }
+    </style>
+</head>
+
+<body class="h-full font-sans text-white bg-black antialiased selection:bg-[#00ff66] selection:text-black" x-data="{ sidebarOpen: false }">
+
+    <!-- Global Flash Alerts Container -->
+    {% if messages %}
+    <div class="fixed top-20 right-6 z-50 flex flex-col gap-3 max-w-md w-full" x-data="{ show: true }" x-show="show">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl shadow-2xl border backdrop-blur-xl flex items-start justify-between gap-3 {% if message.tags == 'error' %}bg-[#ff003b]/20 border-[#ff003b]/40 text-[#ff003b]{% else %}bg-[#00ff66]/15 border-[#00ff66]/40 text-[#00ff66]{% endif %} transition-all">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 {% if message.tags == 'error' %}bg-[#ff003b]/20 text-[#ff003b]{% else %}bg-[#00ff66]/20 text-[#00ff66]{% endif %}">
+                    {% if message.tags == 'error' %}
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    {% else %}
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    {% endif %}
+                </div>
+                <p class="text-xs font-semibold tracking-wide leading-relaxed">{{ message }}</p>
+            </div>
+            <button @click="show = false" class="text-slate-400 hover:text-white transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Admin Shell Wrapper -->
+    <div class="min-h-full flex">
+        
+        <!-- Mobile Sidebar Backdrop -->
+        <div x-show="sidebarOpen" 
+             x-transition:enter="transition-opacity ease-linear duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition-opacity ease-linear duration-300"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             @click="sidebarOpen = false" 
+             class="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm lg:hidden" 
+             x-cloak></div>
+
+        <!-- Left Sidebar Navigation -->
+        {% include 'webadmin/leftbar.html' %}
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            
+            <!-- Top Command Header -->
+            {% include 'webadmin/header.html' %}
+
+            <!-- Dynamic Body Viewport -->
+            <main class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-8 bg-black">
+                <div class="max-w-7xl mx-auto space-y-8">
+                    {% block body %}
+                    {% endblock body %}
+                </div>
+            </main>
+
+            <!-- Institutional Command Footer -->
+            <footer class="border-t border-white/10 bg-black/90 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+                    <span>UNOknowledge Command Center &bull; Node 01 [Geneva Master] &bull; Connected to UNESCO OER Network</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="{% url 'home' %}" target="_blank" class="hover:text-[#00ff66] transition">Public Storefront</a>
+                    <span class="text-slate-700">&bull;</span>
+                    <span>System v3.14-UNOKNOWLEDGE</span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+</body>
+</html>

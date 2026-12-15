@@ -1,0 +1,153 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Enrollment Cart | UNOknowledge - UNESCO Open Education Initiative{% endblock title %}
+
+{% block body %}
+<div class="relative py-12 overflow-hidden bg-black text-white">
+    
+    <!-- Ambient Depth Glows -->
+    <div class="absolute top-10 left-10 w-96 h-96 bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-[#ff003b]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Cart Header -->
+        <div class="mb-8">
+            <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#00ff66] shadow-[0_0_8px_#00ff66]"></span>
+                <span class="text-[10px] font-black uppercase tracking-widest text-[#00ff66]">Tuition Checkout Preparation</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-black text-white font-display mt-1">
+                Your Academic Enrollment Queue
+            </h1>
+        </div>
+
+        {% if carts %}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Items Table (8 Cols) -->
+            <div class="lg:col-span-8 glass-card bg-[#0d0d14] rounded-3xl p-6 md:p-8 border border-white/10 shadow-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="border-b border-white/10 text-[10px] font-black uppercase tracking-wider text-slate-400">
+                            <tr>
+                                <th class="pb-4">Program / Specialization</th>
+                                <th class="pb-4">Discipline</th>
+                                <th class="pb-4">Tuition</th>
+                                <th class="pb-4 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            {% for cart_item in carts %}
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-4 pr-4">
+                                    <div class="flex items-center space-x-3">
+                                        {% if cart_item.item.image %}
+                                        <img src="{{ cart_item.item.image.url }}" alt="{{ cart_item.item.title }}" class="w-14 h-14 object-cover rounded-2xl border border-white/10 shadow-sm" />
+                                        {% else %}
+                                        <div class="w-14 h-14 rounded-2xl bg-black border border-[#00ff66]/40 text-[#00ff66] flex items-center justify-center font-bold text-lg">🏛️</div>
+                                        {% endif %}
+                                        <div>
+                                            <h3 class="font-bold text-sm text-white line-clamp-1">{{ cart_item.item.title }}</h3>
+                                            <span class="text-[10px] text-slate-400 font-semibold">UNESCO SDG-4 Verified</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 font-semibold text-slate-300">
+                                    <span class="px-2.5 py-1 rounded-full bg-black border border-white/15 text-[#00ff66] text-[10px] font-bold">
+                                        {{ cart_item.item.category.title }}
+                                    </span>
+                                </td>
+                                <td class="py-4 font-black text-sm text-[#00ff66]">
+                                    ₹{{ cart_item.item.price }}
+                                </td>
+                                <td class="py-4 text-right">
+                                    <a href="{% url 'removecart' cart_item.item.id %}" 
+                                       class="p-2 rounded-xl text-[#ff003b] hover:text-white hover:bg-[#ff003b]/20 text-xs font-bold transition"
+                                       title="Remove Program">
+                                        ✕ Remove
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                    <a href="{% url 'courses' %}" class="font-bold text-[#00ff66] hover:text-white transition flex items-center space-x-1">
+                        <span>&larr;</span>
+                        <span>Explore Additional Programs</span>
+                    </a>
+                    <span>{{ carts|length }} item{{ carts|length|pluralize }} ready for enrollment</span>
+                </div>
+            </div>
+
+            <!-- Price Summary & Checkout Action (4 Cols) -->
+            <div class="lg:col-span-4 glass-card bg-[#0a0a0f] rounded-3xl p-6 md:p-8 border border-white/15 shadow-2xl space-y-6">
+                <h2 class="text-base font-extrabold text-white font-display border-b border-white/10 pb-3">
+                    Tuition Settlement Summary
+                </h2>
+
+                <div class="space-y-3 text-xs">
+                    <div class="flex items-center justify-between text-slate-300">
+                        <span>Coursework Tuition Subtotal</span>
+                        <span class="font-bold text-white">₹{{ order.get_totals|floatformat:2 }}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-slate-300">
+                        <span>UNESCO Education Subsidy</span>
+                        <span class="font-semibold text-[#00ff66]">Open Access Applied</span>
+                    </div>
+                    <div class="flex items-center justify-between text-slate-300">
+                        <span>Digital Diploma Verification</span>
+                        <span class="font-semibold text-[#00ff66]">Included Free</span>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-sm">
+                        <span class="font-extrabold text-white">Total Payable Amount</span>
+                        <span class="text-xl font-black text-[#00ff66] font-display">₹{{ order.get_totals|floatformat:2 }}</span>
+                    </div>
+                </div>
+
+                <!-- Checkout CTA -->
+                <div class="space-y-3">
+                    <a href="{% url 'checkout' %}" 
+                       class="w-full flex items-center justify-center py-4 px-6 rounded-2xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_20px_rgba(0,255,102,0.4)] transition transform hover:-translate-y-0.5">
+                        Proceed to Secure Checkout &rarr;
+                    </a>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="pt-4 border-t border-white/10 space-y-2 text-[10px] text-slate-400">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-[#00ff66]">🔒</span>
+                        <span>256-Bit SSL Encrypted Transaction</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-[#00ff66]">💳</span>
+                        <span>Razorpay PCI-DSS Level 1 Gateway</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-[#00ff66]">📜</span>
+                        <span>Immediate Virtual Classroom Activation</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        {% else %}
+        <div class="py-24 text-center glass-card bg-[#0d0d14] rounded-3xl border border-white/10 max-w-lg mx-auto space-y-4">
+            <div class="text-5xl">🛒</div>
+            <div class="space-y-1">
+                <h2 class="text-lg font-bold text-white">Your enrollment queue is empty</h2>
+                <p class="text-xs text-slate-400">Browse verified curricula and certifications to enroll.</p>
+            </div>
+            <a href="{% url 'courses' %}" class="inline-block py-3 px-6 rounded-2xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_20px_rgba(0,255,102,0.4)] transition">
+                Explore Curriculum Directory &rarr;
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock body %}

@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Discipline Publications | UNOknowledge Knowledge Hub{% endblock title %}
+
+{% block body %}
+<!-- UNOknowledge: Cyber Discipline Publications (Black, Neon Green, Red, White) -->
+<div class="relative py-12 overflow-hidden bg-black text-white">
+    
+    <!-- Ambient Cyber Glows -->
+    <div class="absolute top-10 left-1/4 w-[32rem] h-[32rem] bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+    <div class="absolute top-80 right-10 w-96 h-96 bg-[#ff003b]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+                <div class="flex items-center space-x-2 text-xs font-mono text-[#00ff66]">
+                    <span class="w-2 h-2 rounded-full bg-[#00ff66]"></span>
+                    <span>Discipline Knowledge Archive</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-black text-white font-display mt-1">Accredited Articles & Research Papers</h1>
+            </div>
+            <a href="{% url 'blogs' %}" class="py-2 px-4 rounded-xl text-xs font-bold text-white bg-black border border-white/20 hover:border-[#00ff66] transition">
+                &larr; All Disciplines
+            </a>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for i in blogpost %}
+            <article class="group rounded-3xl glass-card bg-[#0a0a0f] overflow-hidden border border-white/10 hover:border-[#00ff66]/60 hover:shadow-[0_0_25px_rgba(0,255,102,0.25)] transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="relative h-44 w-full bg-black overflow-hidden">
+                        {% if i.image %}
+                        <img src="{{ i.image.url }}" alt="{{ i.image_alt_name|default:i.title }}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90" />
+                        {% else %}
+                        <div class="w-full h-full flex items-center justify-center bg-black text-[#00ff66] font-bold text-base">
+                            UNOknowledge Research
+                        </div>
+                        {% endif %}
+                        <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-black/80 backdrop-blur text-[10px] font-mono text-[#00ff66] border border-white/10">
+                            {{ i.date|date:"M d, Y" }}
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-2">
+                        <h3 class="text-sm font-extrabold text-white group-hover:text-[#00ff66] transition line-clamp-2 leading-snug">
+                            <a href="{% url 'blogdetails' i.slug %}">
+                                {{ i.title }}
+                            </a>
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="px-5 pb-5 pt-2 border-t border-white/5 flex items-center justify-between">
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-[#00ff66]">UNESCO Verified</span>
+                    <a href="{% url 'blogdetails' i.slug %}" class="text-xs font-bold text-white group-hover:text-[#00ff66] transition">
+                        Read &rarr;
+                    </a>
+                </div>
+            </article>
+            {% empty %}
+            <div class="col-span-4 p-12 text-center text-white/40 glass-card bg-[#0a0a0f] rounded-3xl">
+                No articles recorded in this category yet.
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+{% endblock body %}

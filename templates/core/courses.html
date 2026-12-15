@@ -1,0 +1,142 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Curriculum Directory | UNOknowledge - UNESCO Open Education Initiative{% endblock title %}
+
+{% block body %}
+<!-- UNOknowledge: Cyber Curriculum Catalog (Black, Neon Green, Red, White) -->
+<div class="relative py-12 overflow-hidden bg-black text-white">
+    
+    <!-- Ambient Cyber Background Gradients -->
+    <div class="absolute top-10 right-1/4 w-96 h-96 bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+    <div class="absolute top-80 left-10 w-96 h-96 bg-[#ff003b]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Catalog Header Banner -->
+        <div class="glass-card bg-[#0a0a0f] rounded-3xl p-8 md:p-12 mb-12 border border-white/15 shadow-2xl relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl space-y-3">
+                <div class="inline-flex items-center space-x-2 py-1 px-3 rounded-full bg-black border border-[#00ff66]/40 shadow-[0_0_12px_rgba(0,255,102,0.3)]">
+                    <span class="w-2 h-2 rounded-full bg-[#00ff66]"></span>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-[#00ff66]">
+                        UNESCO Open Knowledge Registry
+                    </span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-black text-white font-display tracking-tight">
+                    Academic Curriculum & Specializations
+                </h1>
+                <p class="text-xs md:text-sm text-slate-400 leading-relaxed">
+                    Explore university-grade open educational resources, micro-credentials, and professional certification tracks curated under international academic frameworks.
+                </p>
+            </div>
+            <div class="absolute -right-8 -bottom-8 w-64 h-64 bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none"></div>
+        </div>
+
+        <!-- Course Groups by MainCourse -->
+        <div class="space-y-16">
+            {% for track in main_course %}
+            <div class="space-y-6">
+                
+                <!-- Track Section Title -->
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-xl bg-black border border-[#00ff66]/40 text-[#00ff66] flex items-center justify-center font-bold text-sm shadow-[0_0_12px_rgba(0,255,102,0.25)]">
+                            🏛️
+                        </div>
+                        <div>
+                            <h2 class="text-xl md:text-2xl font-black text-white font-display">{{ track.title }}</h2>
+                            <p class="text-[10px] uppercase font-black tracking-wider text-[#00ff66]">Accredited Specialization Track</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-slate-300 bg-[#15151e] border border-white/10 px-3 py-1 rounded-full">
+                        {{ track.posts.count }} Course{{ track.posts.count|pluralize }}
+                    </span>
+                </div>
+
+                <!-- Course Rows / Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for post in track.posts.all %}
+                    <div class="group rounded-3xl glass-card bg-[#0d0d14] overflow-hidden border border-white/10 hover:border-[#00ff66]/60 hover:shadow-[0_0_25px_rgba(0,255,102,0.25)] transition-all duration-300 flex flex-col justify-between">
+                        
+                        <!-- Media Header -->
+                        <div class="relative h-48 w-full bg-[#15151e] overflow-hidden">
+                            {% if post.image %}
+                            <img src="{{ post.image.url }}" alt="{{ post.image_alt_name|default:post.title }}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            {% else %}
+                            <div class="w-full h-full flex items-center justify-center bg-black border-b border-white/10 text-[#00ff66] font-bold">
+                                UNOknowledge
+                            </div>
+                            {% endif %}
+                            
+                            <!-- Badges -->
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-black/90 text-[#00ff66] border border-[#00ff66]/40 shadow-sm backdrop-blur">
+                                    {{ post.category.title }}
+                                </span>
+                                {% if post.badge %}
+                                <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-[#ff003b] text-white shadow-sm">
+                                    {{ post.badge }}
+                                </span>
+                                {% endif %}
+                            </div>
+
+                            {% if post.discount %}
+                            <div class="absolute bottom-3 right-3 bg-[#ff003b] text-white font-black text-[10px] px-2 py-0.5 rounded-md shadow-sm">
+                                {{ post.discount }}% GRANT
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-base font-extrabold text-white group-hover:text-[#00ff66] transition line-clamp-2 leading-snug">
+                                    <a href="{% url 'details' post.category.slug post.slug %}">
+                                        {{ post.title }}
+                                    </a>
+                                </h3>
+                                <div class="mt-2 text-xs text-slate-400 line-clamp-3 leading-relaxed">
+                                    {{ post.desc|striptags|truncatechars:140 }}
+                                </div>
+                            </div>
+
+                            <!-- Footer & Action Row -->
+                            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                                <div>
+                                    <div class="text-lg font-black text-[#00ff66]">₹{{ post.price }}</div>
+                                    {% if post.old_price %}
+                                    <div class="text-[10px] text-slate-500 line-through">₹{{ post.old_price }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <a href="{% url 'add' post.slug %}" class="p-2.5 rounded-xl bg-[#15151e] border border-white/10 hover:border-[#00ff66] text-slate-300 hover:text-[#00ff66] transition" title="Add to Cart">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                                    </a>
+                                    <a href="{% url 'details' post.category.slug post.slug %}" class="py-2.5 px-4 rounded-xl font-black text-xs text-black bg-[#00ff66] hover:bg-[#00e65b] shadow-[0_0_15px_rgba(0,255,102,0.4)] transition">
+                                        Syllabus &rarr;
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    {% empty %}
+                    <div class="col-span-full py-8 text-center text-xs text-slate-500">
+                        Courses currently being finalized for this specialization track.
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+            {% empty %}
+            <div class="text-center py-24 text-slate-500">
+                <div class="text-4xl mb-3">📚</div>
+                <p class="text-sm font-semibold">No curriculum tracks registered yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+{% endblock body %}

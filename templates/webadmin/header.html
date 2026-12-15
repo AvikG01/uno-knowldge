@@ -1,0 +1,116 @@
+{% load static %}
+<header class="sticky top-0 z-30 h-20 bg-black/90 backdrop-blur-2xl border-b border-white/10 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+    
+    <!-- Mobile Hamburger & Breadcrumb Navigation -->
+    <div class="flex items-center gap-4">
+        <button @click="sidebarOpen = true" class="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-black border border-white/15 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <!-- Command Node Identity -->
+        <div class="hidden sm:flex items-center gap-3">
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black border border-white/15 text-xs">
+                <span class="inline-block w-2 h-2 rounded-full bg-[#00ff66] shadow-[0_0_8px_#00ff66]"></span>
+                <span class="text-slate-400 font-mono text-[11px]">NODE:</span>
+                <span class="text-white font-mono font-bold text-[11px]">GENEVA-OER-01</span>
+            </div>
+            <span class="text-slate-700">/</span>
+            <span class="text-xs font-semibold text-slate-400">Institutional Governance Console</span>
+        </div>
+    </div>
+
+    <!-- Right Controls: Quick Search, Quick Actions, Alerts, Profile -->
+    <div class="flex items-center gap-3 sm:gap-4">
+        
+        <!-- Quick Action: Storefront Direct Access -->
+        <a href="{% url 'home' %}" target="_blank" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#00ff66]/10 hover:bg-[#00ff66]/20 border border-[#00ff66]/40 text-[#00ff66] text-xs font-semibold transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <span>Live Storefront</span>
+        </a>
+
+        <!-- System Notifications Dropdown -->
+        <div class="relative" x-data="{ open: false }">
+            <button @click="open = !open" @click.away="open = false" class="relative p-2 rounded-xl text-slate-400 hover:text-white hover:bg-black border border-white/15 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#00ff66] shadow-[0_0_6px_#00ff66]"></span>
+            </button>
+
+            <!-- Notifications Flyout -->
+            <div x-show="open" 
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 scale-95"
+                 x-transition:enter-end="opacity-100 scale-100"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 scale-100"
+                 x-transition:leave-end="opacity-0 scale-95"
+                 class="absolute right-0 mt-2 w-80 rounded-2xl bg-black border border-white/15 shadow-2xl backdrop-blur-2xl p-4 space-y-3 z-50"
+                 x-cloak>
+                <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-white">System Telemetry</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#00ff66]/15 text-[#00ff66] font-mono font-bold">3 Active</span>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                        <div class="text-[11px] font-semibold text-white">UNESCO Syllabus Sync Complete</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Global OER metadata refreshed across 12 disciplines.</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                        <div class="text-[11px] font-semibold text-white">Payment Engine Online</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Razorpay Gateway operational on Geneva cluster.</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                        <div class="text-[11px] font-semibold text-white">Certificates Ready for Audit</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">New student graduation requests awaiting authorization.</div>
+                    </div>
+                </div>
+                <a href="{% url 'allorders' %}" class="block text-center py-2 text-xs font-semibold text-[#00ff66] hover:underline">
+                    View Orders & Certifications &rarr;
+                </a>
+            </div>
+        </div>
+
+        <!-- Administrator Profile Dropdown -->
+        <div class="relative" x-data="{ profileOpen: false }">
+            <button @click="profileOpen = !profileOpen" @click.away="profileOpen = false" class="flex items-center gap-3 p-1.5 sm:px-3 sm:py-2 rounded-xl bg-black border border-white/15 hover:border-white/30 transition">
+                <div class="w-8 h-8 rounded-lg bg-black border border-[#00ff66] flex items-center justify-center text-[#00ff66] font-bold text-xs shadow-md">
+                    {{ request.user.username|slice:":1"|upper|default:"A" }}
+                </div>
+                <div class="text-left hidden sm:block">
+                    <div class="text-xs font-bold text-white leading-tight">{{ request.user.username|default:"UNOknowledge Administrator" }}</div>
+                    <div class="text-[10px] text-slate-400 font-medium leading-tight">Institutional Lead</div>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-500 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <!-- Profile Menu -->
+            <div x-show="profileOpen" 
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 scale-95"
+                 x-transition:enter-end="opacity-100 scale-100"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 scale-100"
+                 x-transition:leave-end="opacity-0 scale-95"
+                 class="absolute right-0 mt-2 w-56 rounded-2xl bg-black border border-white/15 shadow-2xl backdrop-blur-2xl p-2 space-y-1 z-50 text-xs"
+                 x-cloak>
+                <div class="px-3 py-2 border-b border-white/10">
+                    <div class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Signed In Operator</div>
+                    <div class="font-bold text-white truncate">{{ request.user.email|default:request.user.username }}</div>
+                </div>
+                <a href="{% url 'allposts' %}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <svg class="w-4 h-4 text-[#00ff66]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>Manage Courses</span>
+                </a>
+                <a href="{% url 'allorders' %}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <svg class="w-4 h-4 text-[#00ff66]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Audit Certifications</span>
+                </a>
+                <div class="border-t border-white/10 my-1"></div>
+                <a href="{% url 'logout' %}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[#ff003b] hover:text-white hover:bg-[#ff003b]/20 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    <span>Terminate Session</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</header>

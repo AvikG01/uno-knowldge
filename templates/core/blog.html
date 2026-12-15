@@ -1,0 +1,115 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Knowledge Hub & Research Insights | UNOknowledge - UNESCO Open Education Initiative{% endblock title %}
+
+{% block body %}
+<!-- UNOknowledge: Cyber Knowledge Hub & Blog (Black, Neon Green, Red, White) -->
+<div class="relative py-12 overflow-hidden bg-black text-white">
+    
+    <!-- Ambient Cyber Glows -->
+    <div class="absolute top-10 left-1/4 w-[32rem] h-[32rem] bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+    <div class="absolute top-80 right-10 w-96 h-96 bg-[#ff003b]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Header Banner -->
+        <div class="glass-card bg-[#07070d] rounded-3xl p-8 md:p-12 border border-white/15 shadow-2xl relative overflow-hidden">
+            <div class="relative z-10 max-w-3xl space-y-4">
+                <div class="inline-flex items-center space-x-2 py-1.5 px-4 rounded-full bg-black/80 border border-[#00ff66]/50 shadow-[0_0_15px_rgba(0,255,102,0.25)]">
+                    <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-[#00ff66]">
+                        UNESCO Global Knowledge Exchange
+                    </span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-black text-white font-display tracking-tight leading-tight">
+                    Research Dispatches & Pedagogical Insights
+                </h1>
+                <p class="text-xs md:text-sm text-white/70 leading-relaxed max-w-2xl">
+                    Peer-reviewed academic publications, open learning methodology papers, and technology analysis curated by international fellows.
+                </p>
+            </div>
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"></div>
+        </div>
+
+        <!-- Academic Discipline Topics Chips -->
+        <div class="space-y-4">
+            <div class="flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-[#00ff66]">
+                <span class="w-2 h-2 rounded-full bg-[#00ff66]"></span>
+                <span>Filter by Research Discipline:</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+                {% for i in categories %}
+                {% if not i.children.all %}
+                <a href="{% url 'blog_catposts' i.slug %}" 
+                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0a0a0f] border border-white/10 hover:border-[#00ff66]/50 hover:bg-[#00ff66]/10 text-xs text-white/90 transition group">
+                    {% if i.logo %}
+                    <img src="{{ i.logo.url }}" class="w-4 h-4 object-contain" alt="{{ i.title }}" />
+                    {% else %}
+                    <span class="text-[#00ff66]">◈</span>
+                    {% endif %}
+                    <span class="group-hover:text-[#00ff66] transition">{{ i.title }}</span>
+                </a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Recent Articles Grid -->
+        <div class="space-y-6">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-[#00ff66] shadow-[0_0_8px_#00ff66]"></span>
+                    <h2 class="text-xl font-black text-white font-display">Recent Academic Dispatches</h2>
+                </div>
+                <span class="text-xs text-white/50 font-mono">{{ recent_blogs.count }} Published Article{{ recent_blogs.count|pluralize }}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for i in recent_blogs %}
+                <article class="group rounded-3xl glass-card bg-[#0a0a0f] overflow-hidden border border-white/10 hover:border-[#00ff66]/60 hover:shadow-[0_0_25px_rgba(0,255,102,0.25)] transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-44 w-full bg-black overflow-hidden">
+                            {% if i.image %}
+                            <img src="{{ i.image.url }}" alt="{{ i.image_alt_name|default:i.title }}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90" />
+                            {% else %}
+                            <div class="w-full h-full flex items-center justify-center bg-black text-[#00ff66] font-bold text-base">
+                                UNOknowledge Research
+                            </div>
+                            {% endif %}
+                            <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-black/80 backdrop-blur text-[10px] font-mono text-[#00ff66] border border-white/10">
+                                {{ i.date|date:"M d, Y" }}
+                            </div>
+                        </div>
+
+                        <div class="p-5 space-y-2">
+                            <h3 class="text-sm font-extrabold text-white group-hover:text-[#00ff66] transition line-clamp-2 leading-snug">
+                                <a href="{% url 'blogdetails' i.slug %}">
+                                    {{ i.title }}
+                                </a>
+                            </h3>
+                            <div class="text-[11px] text-white/50 font-mono">
+                                Author: <span class="text-white/80">{{ i.author|title }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-[#00ff66]">Peer-Reviewed</span>
+                        <a href="{% url 'blogdetails' i.slug %}" class="text-xs font-bold text-white group-hover:text-[#00ff66] transition">
+                            Read Dispatch &rarr;
+                        </a>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="col-span-4 p-12 text-center text-white/40 glass-card bg-[#0a0a0f] rounded-3xl">
+                    No academic dispatches published in this sector yet.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock body %}
